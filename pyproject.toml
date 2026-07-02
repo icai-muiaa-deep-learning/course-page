@@ -7,10 +7,19 @@ authors = [
 ]
 readme = "README.md"
 requires-python = "==3.14.*"
-dependencies = [
-    "zensical",
+
+[tool.uv]
+default-groups = "all"
+
+[dependency-groups]
+docs = [
+    "zensical==0.0.46",
     "mkslides==2.0.18",
-    "mike"
+    "mike",
+]
+explore = [
+  "numpy==2.5.0",
+  "matplotlib==3.11.0"
 ]
 
 [tool.uv.sources]

@@ -28,7 +28,7 @@ jobs:
       - name: Setup Python & Install Dependencies
         uses: ./.github/actions/setup-env
         with:
-          src-python-version: ${{ env.PYTHON_VERSION }}
+          uv-group: docs
 
       - name: Get Version
         id: version

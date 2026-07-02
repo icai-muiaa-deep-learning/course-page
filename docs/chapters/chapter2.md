@@ -10,7 +10,7 @@ This chapter explains the foundations of neural networks. It will combine theory
 
 We can overcome the limitations of linear models by incorporating one or more hidden layers. The easiest way to do this is to stack many fully connected layers on top of one another. Each layer feeds into the layer above it, until we generate outputs. We can think of the first layers as our representation and the final layer as our linear predictor. This architecture is commonly called a multilayer perceptron, often abbreviated as MLP, as it can be visualized in this [Figure](#fig-hidden_layers).
 
-![Hidden Layers](assets/images/hidden_layers.png){#fig-hidden_layers}
+![Hidden Layers](/assets/images/hidden_layers.png){#fig-hidden_layers}
 
 This MLP has four inputs, three outputs, and its hidden layer contains five hidden units. Since the input layer does not involve any calculations, producing outputs with this network requires implementing the computations for both the hidden and output layers; thus, the number of layers in this MLP is two. Note that both layers are fully connected. Every input influences every neuron in the hidden layer, and each of these in turn influences every neuron in the output layer.
 
@@ -35,7 +35,7 @@ $$
 And you can also visualize this function in this image:
 
 <figure markdown="span">
-  ![ReLU Layer](assets/images/relu.png)
+  ![ReLU Layer](/assets/images/relu.png)
   <figcaption>ReLU layer</figcaption>
 </figure>
 
@@ -110,4 +110,9 @@ There is no difference in these two implementations, they yield exactly the same
 
 ### Dead ReLUs
 
-However, this layer also has a main problem that can prevent your model from learning. 
+However, this layer also has a main problem that can prevent your model from learning. At the end, our objective is to be able to train the weights of our model. But if in all the examples that we have in the training set the output of a neuron is negative, then our gradients will always be zero, making the neuron useless. To help understand this let's analyze the following chart.
+
+<figure markdown="span">
+  ![Dead ReLU](/assets/images/relu.png)
+  <figcaption>ReLU layer</figcaption>
+</figure>

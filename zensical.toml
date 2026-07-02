@@ -2,7 +2,7 @@
 site_name = "Documentation"
 site_description = "Course Page for the Deep Learning Class in the Master of Applied Artificial Intelligence (MUIAA) at ICAI."
 site_author = "Oscar Llorente Gonzalez"
-# site_url = "https://www.example.com/"
+site_url = "https://icai-muiaa-deep-learning.github.io/course-page/"
 copyright = """
 Copyright &copy; 2026 Oscar Llorente Gonzalez
 """
@@ -13,6 +13,7 @@ site_dir = "site"
 nav = [
     {"Welcome" = "index.md"},
     {"Notes" = [
+      {"Chapter 0" = "chapters/chapter0.md"},
       {"Chapter 1" = "markdown.md"},
       {"Chapter 2" = "chapters/chapter2.md"},
     ]}
@@ -130,8 +131,6 @@ toggle.name = "Switch to dark mode"
 scheme = "default"
 primary = "deep orange"
 accent = "deep orange"
-palette.primary = "yellow"
-palette.accent = "yellow"
 toggle.icon = "lucide/lightbulb"
 toggle.name = "Switch to light mode"
 
