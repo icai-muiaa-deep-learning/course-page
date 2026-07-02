@@ -12,6 +12,8 @@
         <meta name="author" content="Oscar Llorente Gonzalez">
       
       
+        <link rel="canonical" href="https://icai-muiaa-deep-learning.github.io/course-page/2027/chapters/chapter2/">
+      
       
         <link rel="prev" href="../../markdown/">
       
@@ -224,12 +226,14 @@
       
         
       
+        
+      
     
     
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../../markdown/" class="md-tabs__link">
+        <a href="../chapter0/" class="md-tabs__link">
           
   
   Notes
@@ -333,6 +337,8 @@
       
         
       
+        
+      
     
     
     
@@ -378,6 +384,35 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter0/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-library" viewBox="0 0 24 24"><path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 0
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -681,12 +716,14 @@
       
         
       
+        
+      
     
     
     
     
       <li class="md-path__item">
-        <a href="../../markdown/" class="md-path__link">
+        <a href="../chapter0/" class="md-path__link">
           
   
   <span class="md-ellipsis">
@@ -714,7 +751,7 @@
 <p>This chapter explains the foundations of neural networks. It will combine theory with practical examples using PyTorch, so you can learn to implement the concepts that we will study during the course.</p>
 <h2 id="adding-hidden-layers">Adding Hidden Layers<a class="headerlink" href="#adding-hidden-layers" title="Permanent link">&para;</a></h2>
 <p>We can overcome the limitations of linear models by incorporating one or more hidden layers. The easiest way to do this is to stack many fully connected layers on top of one another. Each layer feeds into the layer above it, until we generate outputs. We can think of the first layers as our representation and the final layer as our linear predictor. This architecture is commonly called a multilayer perceptron, often abbreviated as MLP, as it can be visualized in this <a href="#fig-hidden_layers">Figure</a>.</p>
-<p><img alt="Hidden Layers" id="fig-hidden_layers" src="../assets/images/hidden_layers.png" /></p>
+<p><img alt="Hidden Layers" id="fig-hidden_layers" src="/assets/images/hidden_layers.png" /></p>
 <p>This MLP has four inputs, three outputs, and its hidden layer contains five hidden units. Since the input layer does not involve any calculations, producing outputs with this network requires implementing the computations for both the hidden and output layers; thus, the number of layers in this MLP is two. Note that both layers are fully connected. Every input influences every neuron in the hidden layer, and each of these in turn influences every neuron in the output layer.</p>
 <h2 id="activation-functions">Activation Functions<a class="headerlink" href="#activation-functions" title="Permanent link">&para;</a></h2>
 <p>Activations functions are non-linear functions that transform the output of the layers in a deep learning model. These non-linear behavior is precisely what allows model complex behavior. </p>
@@ -730,7 +767,7 @@ ReLU(x) = max(x, 0)
 \]</div>
 <p>And you can also visualize this function in this image:</p>
 <figure>
-  <img alt="ReLU Layer" src="../assets/images/relu.png" />
+  <img alt="ReLU Layer" src="/assets/images/relu.png" />
 <br />
 <figcaption>ReLU layer</figcaption>
 </figure>
@@ -799,7 +836,12 @@ ReLU(x) = max(x, 0)
 </span></code></pre></div>
 </details>
 <h3 id="dead-relus">Dead ReLUs<a class="headerlink" href="#dead-relus" title="Permanent link">&para;</a></h3>
-<p>However, this layer also has a main problem that can prevent your model from learning. </p>
+<p>However, this layer also has a main problem that can prevent your model from learning. At the end, our objective is to be able to train the weights of our model. But if in all the examples that we have in the training set the output of a neuron is negative, then our gradients will always be zero, making the neuron useless. To help understand this let's analyze the following chart.</p>
+<figure>
+  <img alt="Dead ReLU" src="/assets/images/relu.png" />
+<br />
+<figcaption>ReLU layer</figcaption>
+</figure>
 
 
 
