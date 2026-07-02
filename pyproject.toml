@@ -1,6 +1,6 @@
 [project]
 name = "course-page"
-version = "2027.0"
+version = "2027"
 description = "Deep Learning Course Page"
 authors = [
     {name = "Oscar Llorente Gonzalez", email = "ollorente@comillas.edu"},
@@ -10,8 +10,7 @@ requires-python = "==3.14.*"
 dependencies = [
     "zensical",
     "mkslides==2.0.18",
-    "mike",
-    "mkdocs-caption==1.2.0",
+    "mike"
 ]
 
 [tool.uv.sources]

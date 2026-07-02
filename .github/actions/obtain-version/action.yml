@@ -14,5 +14,5 @@ runs:
       shell: bash
       run: |
         VERSION=$(uv version --short)
-        echo "version=v$VERSION" >> $GITHUB_OUTPUT
-        echo "Package Version: v$VERSION"
+        echo "version=$VERSION" >> $GITHUB_OUTPUT
+        echo "Package Version: $VERSION"
