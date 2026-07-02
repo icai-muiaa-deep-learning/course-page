@@ -1,9 +1,14 @@
 [
   {
-    "version": "v2027.0",
-    "title": "v2027.0",
+    "version": "2027",
+    "title": "2027",
     "aliases": [
       "latest"
     ]
+  },
+  {
+    "version": "v2027.0",
+    "title": "v2027.0",
+    "aliases": []
   }
 ]
