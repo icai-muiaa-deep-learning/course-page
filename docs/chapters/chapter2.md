@@ -110,11 +110,73 @@ There is no difference in these two implementations, they yield exactly the same
 
 ### Dead ReLUs
 
-However, this layer also has a main problem that can prevent your model from learning. At the end, our objective is to be able to train the weights of our model. But if in all the examples that we have in the training set the output of a neuron is negative, then our gradients will always be zero, making the neuron useless. To help understand this let's analyze the following chart.
+However, this layer also has a main problem that can prevent your model from learning. At the end, our objective is to be able to train the weights of our model. But if in all the examples that we have in the training set, the output of a neuron is negative, then our gradients will always be zero, making the neuron useless. First, let's take into account that the execution for each neuron in a neural network is the following:
+
+```mermaid
+graph LR
+    A(X1) -->|W1| B(Weighted Sum);
+    C(X2) -->|W2| B;
+    D(X3) -->|W3| B;
+    E(XN) -->|WN| B;
+    B --> F(ReLU)
+```
+
+Hence, what we need to train are these weights, and for that we need the gradient coming from the next building block, in this case, the ReLU. But we must consider that the gradient looks like the following image:
 
 <figure markdown="span">
   ![Dead ReLU](/assets/images/relu.png)
   <figcaption>ReLU layer</figcaption>
 </figure>
 
-As one can check in the Figure, the gradient of the ReLU is zero if the input of the layer was negative. Therefore, if all the outputs of a neuron (which will be the inputs)
+As one can check in the Figure, the gradient of the ReLU is zero if the input of the layer was negative. Therefore, if the output of a neuron (the previous summary of the weights), is always negative, the gradients will always be negative and those weights will never be modified, so we cannot train that neuron anymore.
+
+### LeakyReLU
+
+There are different ways to try to overcome the dead ReLUs problem. Most of the approaches consist of tweaking the ReLU so the gradient in the negative part is zero. One of the most popular ones is the LeakyReLU, which follow the following formula:
+
+$$
+\mathrm{LeakyReLU}(x) =
+\begin{cases}
+x, & \text{if } x \ge 0 \\
+\text{negative_slope} \cdot x, & \text{otherwise}
+\end{cases}
+$$
+
+As one can appreciate, the only difference is the negative slope that now we have in the negative part, which prevents the zero gradient that causes dead ReLUs. This can also be visualized in the following image:
+
+<figure markdown="span">
+  ![Dead ReLU](../assets/images/leaky_relu.png)
+  <figcaption>LeakyReLU layer</figcaption>
+</figure>
+
+And to implement this non-linearity, we have a similar implementation that the one of the ReLU, using `torch.nn` or `torch.nn.functional`:
+
+```python
+import torch
+import torch.nn.functional as F
+
+# Use LeakyReLU as a class
+layer = torch.nn.LeakyReLU()
+outputs: torch.Tensor = layer(inputs)
+
+# Use it as a function
+outputs = F.leaky_relu(inputs)
+```
+
+### PReLU
+
+But, the LeakyReLU is not the only layer that can prevent the dead ReLU problem. We have also the possibility of adding a parameter to the ReLU that regulates the slope of the negative part. Hence, the formula of his layer would be the following:
+
+$$
+\mathrm{LeakyReLU}(x) =
+\begin{cases}
+x, & \text{if } x \ge 0 \\
+a \cdot x, & \text{otherwise}
+\end{cases}
+$$
+
+being $a$ the parameter of the class. This gives more flexibility to this layer, since it can adjust the slope depending on the gradient. However, the negative part is that now we have an extra parameter to train. 
+
+
+
+
