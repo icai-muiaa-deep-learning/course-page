@@ -557,6 +557,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#leakyrelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LeakyReLU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PReLU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -657,6 +679,28 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Dead ReLUs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#leakyrelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LeakyReLU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PReLU
       </span>
     </span>
   </a>
@@ -836,13 +880,56 @@ ReLU(x) = max(x, 0)
 </span></code></pre></div>
 </details>
 <h3 id="dead-relus">Dead ReLUs<a class="headerlink" href="#dead-relus" title="Permanent link">&para;</a></h3>
-<p>However, this layer also has a main problem that can prevent your model from learning. At the end, our objective is to be able to train the weights of our model. But if in all the examples that we have in the training set the output of a neuron is negative, then our gradients will always be zero, making the neuron useless. To help understand this let's analyze the following chart.</p>
+<p>However, this layer also has a main problem that can prevent your model from learning. At the end, our objective is to be able to train the weights of our model. But if in all the examples that we have in the training set, the output of a neuron is negative, then our gradients will always be zero, making the neuron useless. First, let's take into account that the execution for each neuron in a neural network is the following:</p>
+<pre class="mermaid"><code>graph LR
+    A(X1) --&gt;|W1| B(Weighted Sum);
+    C(X2) --&gt;|W2| B;
+    D(X3) --&gt;|W3| B;
+    E(XN) --&gt;|WN| B;
+    B --&gt; F(ReLU)</code></pre>
+<p>Hence, what we need to train are these weights, and for that we need the gradient coming from the next building block, in this case, the ReLU. But we must consider that the gradient looks like the following image:</p>
 <figure>
   <img alt="Dead ReLU" src="/assets/images/relu.png" />
 <br />
 <figcaption>ReLU layer</figcaption>
 </figure>
-<p>As one can check in the Figure, the gradient of the ReLU is zero if the input of the layer was negative. Therefore, if all the outputs of a neuron (which will be the inputs)</p>
+<p>As one can check in the Figure, the gradient of the ReLU is zero if the input of the layer was negative. Therefore, if the output of a neuron (the previous summary of the weights), is always negative, the gradients will always be negative and those weights will never be modified, so we cannot train that neuron anymore.</p>
+<h3 id="leakyrelu">LeakyReLU<a class="headerlink" href="#leakyrelu" title="Permanent link">&para;</a></h3>
+<p>There are different ways to try to overcome the dead ReLUs problem. Most of the approaches consist of tweaking the ReLU so the gradient in the negative part is zero. One of the most popular ones is the LeakyReLU, which follow the following formula:</p>
+<div class="arithmatex">\[
+\mathrm{LeakyReLU}(x) =
+\begin{cases}
+x, &amp; \text{if } x \ge 0 \\
+\text{negative_slope} \cdot x, &amp; \text{otherwise}
+\end{cases}
+\]</div>
+<p>As one can appreciate, the only difference is the negative slope that now we have in the negative part, which prevents the zero gradient that causes dead ReLUs. This can also be visualized in the following image:</p>
+<figure>
+  <img alt="Dead ReLU" src="../../assets/images/leaky_relu.png" />
+<br />
+<figcaption>LeakyReLU layer</figcaption>
+</figure>
+<p>And to implement this non-linearity, we have a similar implementation that the one of the ReLU, using <code>torch.nn</code> or <code>torch.nn.functional</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Use LeakyReLU as a class</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">layer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">LeakyReLU</span><span class="p">()</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">outputs</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="n">layer</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># Use it as a function</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">outputs</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">leaky_relu</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="prelu">PReLU<a class="headerlink" href="#prelu" title="Permanent link">&para;</a></h3>
+<p>But, the LeakyReLU is not the only layer that can prevent the dead ReLU problem. We have also the possibility of adding a parameter to the ReLU that regulates the slope of the negative part. Hence, the formula of his layer would be the following:</p>
+<div class="arithmatex">\[
+\mathrm{LeakyReLU}(x) =
+\begin{cases}
+x, &amp; \text{if } x \ge 0 \\
+a \cdot x, &amp; \text{otherwise}
+\end{cases}
+\]</div>
+<p>being <span class="arithmatex">\(a\)</span> the parameter of the class. This gives more flexibility to this layer, since it can adjust the slope depending on the gradient. However, the negative part is that now we have an extra parameter to train. </p>
 
 
 
