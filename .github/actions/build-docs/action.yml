@@ -40,6 +40,8 @@ runs:
         echo "Deploying Docs Version: ${{ inputs.docs-version }}"
         cd slides/unit1 && uv run mkslides build . -d ../../docs/slides/unit1
         cd ../..
+        cd slides/unit2 && uv run mkslides build . -d ../../docs/slides/unit2
+        cd ../..
 
         # Remove .git files/directories from mkslides build output to prevent
         # "invalid path" errors when mike commits to gh-pages
