@@ -61,7 +61,23 @@ flowchart LR
 
 ## Perceptron
 
-![Perceptron](images/perceptron.png)
+<div class="multicolumn">
+
+<div>
+
+<img src="images/perceptron.svg" alt="drawing" width="100%"/>
+
+</div>
+
+<div>
+
+##### What it is?
+----------
+A perceptron is a simple model that tries to mimic a neuron artificially. It is one of the simplest models that we have in deep learning that represents a single neuron.
+
+</div>
+
+</div>
 
 ---
 
@@ -71,18 +87,37 @@ flowchart LR
 
 <div>
 
-<img src="images/linear_layer_equation.png" alt="drawing"/>
+#### Explanation
+------
+Linear layers apply linear (affine) transformations to input data. They are also called Fully Connected Layers or Dense Layers. 
 
 </div>
 
 <div>
 
-<img src="images/linear_layer.png" alt="drawing" width="80%"/>
+<img src="images/linear_layer.svg" width="80%"/>
 
 </div>
 
-
 </div>
+
+---
+
+## Linear Layer Equation (Single Element)
+
+<img src="images/linear_layer_equation.svg" width="100%"/>
+
+---
+
+## What is a Batch in Deep Learning?
+
+<img src="images/batch.svg" height="80%"/>
+
+---
+
+## Linear Layer Equation (Batch)
+
+<img src="images/linear_layer_batch_equation.svg" width="100%"/>
 
 ---
 
@@ -95,8 +130,8 @@ flowchart LR
 import torch
 
 inputs: torch.Tensor = torch.rand((64, 40))
-layer = torch.nn.Linear(40, 10)
-outputs = layer(inputs)
+layer: torch.nn.Module = torch.nn.Linear(40, 10)
+outputs: torch.Tensor = layer(inputs)
 outputs.shape
 >>> torch.Size([64, 10])
 ```
@@ -105,9 +140,7 @@ outputs.shape
 
 <div>
 
-<!-- ![alt text](image-1.png) -->
-
-<img src="images/linear_layer.png" alt="drawing" width="80%"/>
+<img src="images/linear_layer_pytorch.svg" width="80%"/>
 
 </div>
 

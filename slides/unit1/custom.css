@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
 
+
 .reveal pre {
     border-radius: 10px;
     position: relative;
@@ -24,6 +25,9 @@
     z-index: 1;
 }
 
+/* Logo in the top-right corner of the window. The box is 15% x 15% of the
+   window, which is wider than the logo, so anchor it to the right (not center)
+   to keep it flush with the right margin. */
 .reveal::after {
     content: '';
     position: absolute;
@@ -31,8 +35,13 @@
     right: 20px;
     width: 15%;
     height: 15%;
-    background: url("images/icai_logo.png") no-repeat center/contain;
+    background: url("../images/icai_logo.png") no-repeat right top/contain;
     z-index: 1000;
+    pointer-events: none;
+}
+
+.reveal.overview::after {
+    display: none;
 }
 
 .reveal a {
@@ -72,6 +81,70 @@
     color: #e6c07b !important;
 }
 
+/* Slide titles (##) pinned to the top, body vertically centered (requires center: false in mkslides.yml).
+   The title slide (#) is left centered with its content. */
+.reveal .slides section:not(.stack) {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.reveal .slides section:not(.stack):has(> h2:first-child) {
+    padding-top: 160px;
+}
+
+/* Only override slides reveal.js has made visible, so hidden slides stay hidden */
+.reveal .slides section:not(.stack)[style*="display: block"] {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.reveal .slides section:not(.stack) > h2:first-child {
+    position: absolute;
+    top: 40px;
+    left: 18%;  /* symmetric margins keep the title centered */
+    right: 18%; /* and clear of the logo */
+    margin: 0;
+}
+
+/* Stop flexbox from stretching images/media to the full slide width */
+.reveal .slides section:not(.stack) > img,
+.reveal .slides section:not(.stack) > video,
+.reveal .slides section:not(.stack) > iframe {
+    align-self: center;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* PDF export (?print-pdf): reveal.js forces display:block / padding:0 with !important
+   and wraps each slide in a .pdf-page, so the layout above has to be re-applied here. */
+html.reveal-print .reveal .slides section:not(.stack) {
+    height: var(--slide-height, 1080px) !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+}
+
+html.reveal-print .reveal .slides section:not(.stack):has(> h2:first-child) {
+    padding-top: 160px !important;
+}
+
+/* Logo: one per PDF page instead of one for the whole document */
+html.reveal-print .reveal::after {
+    display: none;
+}
+
+html.reveal-print .reveal .slides .pdf-page::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 15%;
+    height: 15%;
+    background: url("../images/icai_logo.png") no-repeat right top/contain;
+    z-index: 1000;
+}
+
 div.center > * {
     display: flex;
     justify-content: center;
@@ -87,6 +160,8 @@ div.multicolumn {
     align-items: center;
     margin-bottom: var(--content-padding-bottom);
 }
+
+.reveal p { text-align: justify; }
 
 .reveal img {
     border-radius: 10px;
@@ -116,8 +191,3 @@ div.multicolumn {
 .reveal .mermaid .edgeLabel {
     background-color: #fff9c4 !important;
 }
-
-/* .reveal .mermaid marker path {
-    fill: #e6b800 !important;
-    stroke: #e6b800 !important;
-} */
