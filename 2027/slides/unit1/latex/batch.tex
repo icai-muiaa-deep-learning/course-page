@@ -1,0 +1,119 @@
+% !TeX TS-program = xelatex
+% Figure: what a batch is.
+% (a) The dataset of N samples is split into batches of n samples.
+% (b) The n samples of a batch are stacked as the rows of X and go through a
+%     generic model f_theta at once. Every sample uses the same parameters theta,
+%     and row i of the output is the prediction for row i of the input.
+% Row-vector convention (samples are rows), as in images/linear_layer_equation.svg
+% and PyTorch, where the batch is the first dimension.
+% Build: make figures (in the root), or latexmk batch.tex (in latex/).
+% Output: images/batch.svg
+\documentclass[11pt, border=2pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+\usepackage{amssymb} % \mathbb
+\usetikzlibrary{matrix, decorations.pathreplacing}
+
+% horizontal bar around a row vector
+\newcommand{\rowbar}{\rule[0.55ex]{0.9em}{0.6pt}}
+
+\tikzset{
+    bt/sample/.style={draw=ICAIGold, line width=0.6pt, rounded corners=2pt},
+    bt/vec/.style={matrix of math nodes, row sep=0pt, column sep=0pt,
+        left delimiter={[}, right delimiter={]},
+        nodes={minimum height=0.8cm, minimum width=1.0cm, inner sep=2pt,
+            anchor=center, text=ICAIBlack}},
+    bt/rows/.style={bt/vec, nodes={minimum width=2.7cm}},
+    bt/op/.style={font=\Large, text=ICAIBlack},
+    bt/brace/.style={decorate, decoration={brace, mirror, amplitude=6pt},
+        line width=1pt, ICAIGray},
+    bt/dim/.style={below=9pt, text=ICAIBlack, text height=2.2ex, text depth=0.5ex},
+    bt/title/.style={font=\small\bfseries, text=ICAIBlack,
+        text height=1.6ex, text depth=0.4ex},
+    bt/hl/.style={fill=ICAIGold, rounded corners=3pt},
+}
+
+\begin{document}
+\begin{tikzpicture}
+    % ================= (a) Dataset split into batches =================
+    \def\yS{3.3}    % y of the first sample
+    \def\step{0.42}  % distance between samples
+    \def\gap{0.3}    % extra space between batches
+
+    \begin{scope}[on background layer]
+        \filldraw[icai/panel] (-0.5, -4.6) rectangle (5.3, 4.6);
+        \node[icai/paneltitle] at (-0.5, 4.6) {(a) Dataset};
+    \end{scope}
+
+    % 3 batches of n = 3 samples; batch 1 (gold) is the one sent to the layer
+    \foreach \b/\fill/\name in {0/ICAIGold/{batch 1}, 1/ICAIGoldLight/{batch 2},
+                                2/ICAIGoldLight/{batch 3}} {
+        \foreach \s in {0, 1, 2} {
+            \pgfmathsetmacro{\y}{\yS - (3*\b + \s)*\step - \b*\gap}
+            \filldraw[bt/sample, fill=\fill] (0.6, \y-0.15) rectangle (3.0, \y+0.15);
+        }
+        \pgfmathsetmacro{\ytop}{\yS - 3*\b*\step - \b*\gap + 0.15}
+        \pgfmathsetmacro{\ybot}{\yS - (3*\b + 2)*\step - \b*\gap - 0.15}
+        \draw[decorate, decoration={brace, amplitude=4pt}, line width=0.8pt, ICAIGray]
+            (3.15, \ytop) -- (3.15, \ybot)
+            node[midway, right=5pt, font=\small, text=ICAIBlack] (lab\b) {\name};
+    }
+    \pgfmathsetmacro{\ydots}{\yS - 9*\step - 2*\gap - 0.05}
+    \node[font=\Large, text=ICAIGray] at (1.8, \ydots) {$\vdots$};
+
+    % one sample = one row
+    \node[icai/small, anchor=east] at (0.55, \yS) {$x^{(1)}$};
+    \node[icai/small, anchor=east] at (0.55, \yS-\step) {$x^{(2)}$};
+    \node[icai/small, align=center] at (2.4, -3.55)
+        {each row is one sample\\$x^{(i)} \in \mathbb{R}^{1 \times d}$\\[3pt]
+         $N$ samples, batch size $n = 3$};
+
+    % ================= (b) A batch through a model =================
+    \matrix[bt/rows] (X) at (8.4, 0.4) {
+        \rowbar\; x^{(1)} \;\rowbar \\
+        \rowbar\; x^{(2)} \;\rowbar \\
+        \vdots \\
+        \rowbar\; x^{(n)} \;\rowbar \\
+    };
+    \node[icai/dark, right=1.6cm of X, minimum width=3.4cm, minimum height=3.2cm,
+          font=\normalsize] (F)
+        {\textbf{model}\\[4pt]$f_\theta$};
+    \matrix[bt/rows, right=1.6cm of F] (Y) {
+        \rowbar\; \hat{y}^{(1)} \;\rowbar \\
+        \rowbar\; \hat{y}^{(2)} \;\rowbar \\
+        \vdots \\
+        \rowbar\; \hat{y}^{(n)} \;\rowbar \\
+    };
+    \draw[icai/flow] (X) -- (F);
+    \draw[icai/flow] (F) -- (Y);
+    \node[icai/small, below=0.15cm of F] {same parameters $\theta$\\for every sample};
+
+    % titles
+    \foreach \m/\t in {X/{input batch}, F/{}, Y/{output batch}}
+        \node[bt/title, anchor=south] at ([yshift=0.25cm]\m.north |- X.north) {\t};
+
+    % dimensions
+    \foreach \m/\d in {X/{X \in \mathbb{R}^{n \times d}},
+                       Y/{\hat{Y} = f_\theta(X) \in \mathbb{R}^{n \times m}}}
+        \draw[bt/brace] ([yshift=-4pt]\m.south west) -- ([yshift=-4pt]\m.south east)
+            node[bt/dim, midway] {$\d$};
+
+    % note
+    \node[icai/box, anchor=north] at ($(X.west |- X.south)!0.5!(Y.east |- X.south) + (0, -1.75)$)
+        {one row per sample (gold): $\hat{y}^{(1)} = f_\theta\big(x^{(1)}\big)$};
+
+    % panel (b), drawn after the content so it fits it
+    \begin{scope}[on background layer]
+        \filldraw[icai/panel] (6.0, -4.6) rectangle ([xshift=0.7cm]Y.east |- 0, 4.6);
+        \node[icai/paneltitle] at (6.0, 4.6) {(b) A batch through a model};
+    \end{scope}
+
+    % row 1 of the input gives row 1 of the output
+    \begin{scope}[on background layer]
+        \fill[bt/hl] (X-1-1.north west) rectangle (X-1-1.south east);
+        \fill[bt/hl] (Y-1-1.north west) rectangle (Y-1-1.south east);
+    \end{scope}
+
+    % ================= Batch 1 goes to the model =================
+    \draw[icai/flow] (lab0.east) to[out=0, in=180] ([xshift=-2pt]X-1-1.west -| X.west);
+\end{tikzpicture}
+\end{document}
