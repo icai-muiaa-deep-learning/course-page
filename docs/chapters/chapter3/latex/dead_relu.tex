@@ -1,0 +1,117 @@
+% !TeX TS-program = xelatex
+% Figure: the dead ReLU problem.
+% (a) Healthy neuron: the weighted sum z is positive for some training
+%     examples, so the ReLU passes the gradient back (x 1) and the weights move.
+% (b) Dead neuron: z is negative for every training example, so the ReLU
+%     gradient is always 0, the weights get no update and never recover.
+% Build: make figures (in chapter2/), or latexmk dead_relu.tex (in latex/).
+% Output: images/dead_relu.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    dr/input/.style={icai/neighbor, fill=ICAIGoldLight, minimum size=0.9cm},
+    dr/sum/.style={icai/target, minimum size=1.1cm, font=\large},
+    dr/relu/.style={icai/highlight, minimum width=1.9cm, minimum height=1.0cm,
+        font=\small\bfseries},
+    dr/relu dead/.style={dr/relu, fill=ICAIGray4, draw=ICAIGray2, text=ICAIGray},
+    dr/out/.style={icai/neighbor, fill=ICAIGold, minimum size=1.0cm},
+    dr/out dead/.style={icai/neighbor, fill=ICAIGray4, draw=ICAIGray2,
+        text=ICAIGray, minimum size=1.0cm},
+    dr/edge/.style={icai/flow, line width=1pt},
+    dr/weight/.style={icai/score, font=\scriptsize\bfseries},
+    dr/back/.style={-{Stealth[length=2.2mm]}, line width=1.1pt, dashed, ICAIGray2},
+    dr/back dead/.style={dr/back, ICAIRed},
+    dr/grad/.style={font=\scriptsize, text=ICAIGray, above, align=center},
+    dr/factor/.style={icai/score, font=\small\bfseries, fill=white},
+    dr/cell/.style={rectangle, draw=ICAIGray3, line width=0.5pt, inner sep=0pt,
+        minimum width=0.95cm, minimum height=0.55cm, font=\scriptsize\bfseries,
+        text=ICAIBlack},
+    dr/pos/.style={dr/cell, fill=ICAIGold!55!white},
+    dr/neg/.style={dr/cell, fill=ICAIGray5, text=ICAIGray},
+    dr/result/.style={font=\small, text=ICAIBlack, anchor=west, align=left},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+% One neuron: #1 panel y offset, #2 node name prefix.
+\newcommand{\neuron}[2]{%
+    \node[dr/input] (#2x1) at (0, #1+1.3) {$x_1$};
+    \node[dr/input] (#2x2) at (0, #1)     {$x_2$};
+    \node[dr/input] (#2x3) at (0, #1-1.3) {$x_3$};
+    \node[dr/sum]   (#2s)  at (3.2, #1)   {$\Sigma$};
+    \foreach \i in {1,2,3}
+        \draw[dr/edge] (#2x\i) -- node[dr/weight, pos=0.45] {$w_\i$} (#2s);
+}
+
+% Strip of z values over the training set: #1 y, #2 list of style/value.
+\newcommand{\zstrip}[2]{%
+    \node[icai/small, anchor=east] at (1.0, #1) {$z$ per\\example};
+    \foreach \st/\v [count=\i] in {#2}
+        \node[dr/\st] at ({1.0 + 0.6 + (\i-1)*0.95}, #1) {$\v$};
+}
+
+\begin{document}
+\begin{tikzpicture}
+    \def\yA{0} \def\yB{-6.6}
+
+    % ---------------- Panels ----------------
+    \begin{scope}[on background layer]
+        \foreach \y/\name in {\yA/{(a) Healthy neuron}, \yB/{(b) Dead neuron}} {
+            \filldraw[icai/panel] (-1.0, \y-3.4) rectangle (13.6, \y+2.5);
+            \node[icai/paneltitle] at (-1.0, \y+2.5) {\name};
+        }
+    \end{scope}
+
+    % ================= (a) Healthy neuron =================
+    \neuron{\yA}{a}
+    \node[dr/relu] (ar) at (6.4, \yA) {ReLU};
+    \node[dr/out]  (ay) at (9.4, \yA) {$y$};
+    \draw[dr/edge] (as) -- node[icai/small, below] {$z = 1.2$} (ar);
+    \draw[dr/edge] (ar) -- node[icai/small, below] {$1.2$} (ay);
+
+    % backward pass, above the forward one: y -> ReLU (x 1) -> sum
+    \def\yb{\yA+1.15}
+    \draw[dr/back] (ay.north) |- (6.4, \yb)
+        node[dr/grad, pos=0.75] {$\partial L / \partial y$};
+    \draw[dr/back] (6.4, \yb) -| (as.north)
+        node[dr/grad, pos=0.3] {$\partial L / \partial z$};
+    \node[dr/factor] at (6.4, \yb) {$\times\,1$};
+
+    \node[dr/result] at (10.4, \yA) {weights\\\textbf{updated}};
+
+    \zstrip{\yA-2.55}{pos/1.2, neg/-0.4, pos/0.8, neg/-1.5, pos/2.1,
+        pos/0.3, neg/-0.7, pos/1.0}
+    \node[icai/small, anchor=west, align=left] at (9.2, \yA-2.55)
+        {$z > 0$ in 5 of 8:\\gradient flows};
+
+    % ================= (b) Dead neuron =================
+    \neuron{\yB}{b}
+    \node[dr/relu dead] (br) at (6.4, \yB) {ReLU};
+    \node[dr/out dead]  (by) at (9.4, \yB) {$0$};
+    \draw[dr/edge] (bs) -- node[icai/small, below] {$z = -1.3$} (br);
+    \draw[dr/edge, ICAIGray2] (br) -- node[icai/small, below] {$0$} (by);
+
+    \def\yb{\yB+1.15}
+    \draw[dr/back] (by.north) |- (6.4, \yb)
+        node[dr/grad, pos=0.75] {$\partial L / \partial y$};
+    \draw[dr/back dead] (6.4, \yb) -| (bs.north)
+        node[dr/grad, pos=0.3, text=ICAIRed] {$\partial L / \partial z = 0$};
+    \node[dr/factor, draw=ICAIRed, text=ICAIRed] at (6.4, \yb) {$\times\,0$};
+
+    \node[dr/result] at (10.4, \yB) {weights\\\textbf{frozen}\\{\scriptsize $\Delta w = 0$}};
+
+    \zstrip{\yB-2.55}{neg/-1.3, neg/-0.6, neg/-2.1, neg/-0.9, neg/-1.7,
+        neg/-0.2, neg/-1.1, neg/-2.4}
+    \node[icai/small, anchor=west, align=left, text=ICAIRed] at (9.2, \yB-2.55)
+        {$z < 0$ in 8 of 8:\\gradient always 0};
+
+    % ---------------- White background (20pt margin around the panels) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-20pt,-20pt)}]current bounding box.south west)
+            rectangle ([shift={(20pt,20pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

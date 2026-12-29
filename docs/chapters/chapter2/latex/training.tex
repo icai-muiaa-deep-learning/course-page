@@ -1,0 +1,73 @@
+% !TeX TS-program = xelatex
+% Figure: the training process, as described in chapter 1 ("Training").
+% One training step: a batch of inputs x goes through the model f_theta
+% (forward pass) to get the predictions y_hat. The loss compares them with the
+% targets y. Backpropagation computes the gradients of the loss with respect to
+% the parameters theta (backward pass), and the optimizer uses them to update
+% theta. The parameters start as random numbers and the step is repeated for
+% many batches.
+% Documentation figure: white background with a 20pt margin.
+% Build: make figures (in chapter1/), or latexmk training.tex (in latex/).
+% Output: images/training.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    tr/step/.style={icai/box, minimum width=2.9cm, minimum height=1.3cm},
+    tr/lab/.style={icai/small, above=1pt},
+    tr/phase/.style={font=\scriptsize\bfseries, text=ICAIGray},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+\begin{tikzpicture}
+    \def\xD{0} \def\xM{4.4} \def\xP{8.6} \def\xL{12.8}
+    \def\yF{0} \def\yB{-3.2}
+
+    % ---------------- Training step panel ----------------
+    \begin{scope}[on background layer]
+        \filldraw[icai/panel] (\xM-2.0, \yB-1.55) rectangle (\xL+2.0, 3.0);
+    \end{scope}
+    \node[icai/paneltitle] at (\xM-2.0, 3.0) {One training step (repeated for every batch)};
+
+    % ---------------- Forward pass ----------------
+    \node[icai/dark, minimum width=2.6cm, minimum height=1.3cm] (data) at (\xD, \yF)
+        {\textbf{Dataset}\\pairs $(\mathbf{x}, y)$};
+    \node[tr/step] (model) at (\xM, \yF) {\textbf{Model}\\$f_\theta$};
+    \node[tr/step] (pred)  at (\xP, \yF) {\textbf{Prediction}\\$\hat{y} = f_\theta(\mathbf{x})$};
+    \node[icai/highlight, minimum width=2.9cm, minimum height=1.3cm] (loss) at (\xL, \yF)
+        {\textbf{Loss}\\$\mathcal{L}(\hat{y}, y)$};
+
+    \draw[icai/flow] (data)  -- node[tr/lab] {batch $\mathbf{x}$} (model);
+    \draw[icai/flow] (model) -- (pred);
+    \draw[icai/flow] (pred)  -- node[tr/lab] {$\hat{y}$} (loss);
+
+    % the targets go straight to the loss
+    \draw[icai/aux] (data.north) |- (\xD, 2.05) -- node[icai/small, below, pos=0.82] {targets $y$}
+        (\xL, 2.05) -- (loss.north);
+
+    \node[icai/small, above=2mm of model] {parameters $\theta$\\(random at the start)};
+    \node[tr/phase, below=2.5mm of pred] {forward pass};
+
+    % ---------------- Backward pass ----------------
+    \node[tr/step] (grad) at (\xL, \yB) {\textbf{Gradients}\\$\nabla_\theta \mathcal{L}$};
+    \node[tr/step, minimum width=4.2cm] (upd) at (\xM + 0.65, \yB)
+        {\textbf{Update}\\$\theta \leftarrow \theta - \eta\, \nabla_\theta \mathcal{L}$};
+
+    \draw[icai/flow] (loss) -- node[icai/small, left] {backpropagation} (grad);
+    \draw[icai/flow] (grad) -- node[tr/lab] {$\nabla_\theta \mathcal{L}$}
+        node[tr/phase, below=3pt] {backward pass} (upd);
+    \draw[icai/flow] (upd.north -| model) -- node[icai/small, left] {new $\theta$} (model);
+
+    \node[icai/small, below=2mm of upd] {optimizer, learning rate $\eta$};
+
+    % ---------------- White background (20pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-20pt,-20pt)}]current bounding box.south west)
+            rectangle ([shift={(20pt,20pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

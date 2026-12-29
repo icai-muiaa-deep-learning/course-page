@@ -1,0 +1,104 @@
+% !TeX TS-program = xelatex
+% Figure: output shapes in a multi-class classification problem.
+% A batch of B = 3 examples and C = 4 classes:
+%   logits Z (B, C) -> softmax(dim=1) -> scores P (B, C) -> argmax(dim=1) -> y_hat (B,)
+% Each row of P adds up to 1. Row 1 uses the logits of images/softmax.svg.
+%   row 1: ( 2.0, 1.0,  0.1, -1.0) -> (0.64, 0.23, 0.10, 0.03) -> class 1
+%   row 2: ( 0.2, 2.0, -0.5,  1.0) -> (0.10, 0.62, 0.05, 0.23) -> class 2
+%   row 3: (-1.0, 0.0,  0.5,  3.0) -> (0.02, 0.04, 0.07, 0.87) -> class 4
+% Same style as softmax.tex.
+% Build: make figures (in chapter3/), or latexmk softmax_shapes.tex (in latex/).
+% Output: images/softmax_shapes.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    ss/cell/.style={rectangle, draw=ICAIGray3, line width=0.6pt, inner sep=0pt,
+        minimum width=1.05cm, minimum height=0.62cm, font=\small\bfseries,
+        text=ICAIBlack},
+    ss/plain/.style={ss/cell, fill=white},
+    ss/pred/.style={ss/cell, fill=ICAIGold},
+    ss/row/.style={icai/small, anchor=east},
+    ss/head/.style={font=\small\bfseries, text=ICAIBlack, align=center},
+    ss/sub/.style={icai/small},
+    ss/op/.style={icai/highlight, minimum width=1.9cm, minimum height=1.0cm},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+\begin{tikzpicture}
+    \def\cw{1.05} \def\dy{0.62} \def\pad{0.35}
+    \def\xZ{0}    % first column of Z
+    \def\xP{8.6}  % first column of P
+    \def\xY{16.6} % column of y_hat
+    \def\top{1.55} \def\bot{-1.25}
+
+    % ---------------- Panels ----------------
+    \begin{scope}[on background layer]
+        \filldraw[icai/panel] (\xZ-\cw/2-\pad, \bot) rectangle (\xZ+3.5*\cw+\pad, \top);
+        \filldraw[icai/panel] (\xP-\cw/2-\pad, \bot) rectangle (\xP+3.5*\cw+\pad, \top);
+        \filldraw[icai/panel] (\xY-\cw/2-\pad, \bot) rectangle (\xY+\cw/2+\pad, \top);
+    \end{scope}
+
+    % ---------------- Titles and shapes ----------------
+    \node[ss/head] at (\xZ+1.5*\cw, \top+0.8) {Logits $Z$};
+    \node[ss/sub]  at (\xZ+1.5*\cw, \top+0.3) {shape $(B, C) = (3, 4)$};
+    \node[ss/head] at (\xP+1.5*\cw, \top+0.8) {Scores $P$};
+    \node[ss/sub]  at (\xP+1.5*\cw, \top+0.3) {shape $(B, C) = (3, 4)$};
+    \node[ss/head] at (\xY, \top+0.8) {Prediction $\hat{y}$};
+    \node[ss/sub]  at (\xY, \top+0.3) {shape $(B,) = (3,)$};
+
+    % ---------------- Class numbers above the columns ----------------
+    \foreach \x in {\xZ, \xP}
+        \foreach \k in {1,...,4}
+            \node[ss/sub] at (\x+\k*\cw-\cw, 1.15) {\k};
+    \node[ss/row] at (\xZ-\cw/2-\pad-0.1, 1.15) {class};
+
+    % ---------------- One row per example ----------------
+    \foreach \zs/\ps/\c [count=\i] in {
+            {2.0, 1.0, 0.1, -1.0}/{0.64, 0.23, 0.10, 0.03}/1,
+            {0.2, 2.0, -0.5, 1.0}/{0.10, 0.62, 0.05, 0.23}/2,
+            {-1.0, 0.0, 0.5, 3.0}/{0.02, 0.04, 0.07, 0.87}/4} {
+        \pgfmathsetmacro{\y}{(2-\i)*\dy}
+        \node[ss/row] at (\xZ-\cw/2-\pad-0.1, \y) {example \i};
+        \foreach \z [count=\k] in \zs
+            \node[ss/plain] at (\xZ+\k*\cw-\cw, \y) {$\z$};
+        \foreach \p [count=\k] in \ps {
+            \pgfmathsetmacro{\pct}{int(15 + 85*\p)}
+            \node[ss/cell, fill=ICAIGold!\pct!white] at (\xP+\k*\cw-\cw, \y) {$\p$};
+        }
+        \node[ss/pred] at (\xY, \y) {$\c$};
+    }
+
+    % ---------------- Operations ----------------
+    \node[ss/op] (sm) at ({(\xZ+3.5*\cw+\pad + \xP-\cw/2-\pad)/2}, 0)
+        {softmax\\dim=1};
+    \node[ss/op] (am) at ({(\xP+3.5*\cw+\pad + \xY-\cw/2-\pad)/2}, 0)
+        {argmax\\dim=1};
+    \draw[icai/flow] (\xZ+3.5*\cw+\pad, 0) -- (sm);
+    \draw[icai/flow] (sm) -- (\xP-\cw/2-\pad, 0);
+    \draw[icai/flow] (\xP+3.5*\cw+\pad, 0) -- (am);
+    \draw[icai/flow] (am) -- (\xY-\cw/2-\pad, 0);
+    \node[ss/sub, anchor=north] at ([yshift=-0.1cm]sm.south) {over the classes\\of each row};
+    \node[ss/sub, anchor=north] at ([yshift=-0.1cm]am.south) {highest score\\of each row};
+
+    % ---------------- Notes ----------------
+    \node[ss/sub, anchor=north] at (\xZ+1.5*\cw, \bot-0.15)
+        {one row per example\\one column per class};
+    \node[ss/sub, anchor=north] at (\xP+1.5*\cw, \bot-0.15)
+        {each row adds up to $1$};
+    \node[ss/sub, anchor=north] at (\xY, \bot-0.15)
+        {one class index\\per example};
+    \node[icai/box, anchor=north] at ({(\xZ-\cw/2-\pad + \xY+\cw/2+\pad)/2}, \bot-1.15)
+        {$B = 3$ examples (batch size), \enspace $C = 4$ classes};
+
+    % ---------------- White background (20pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-20pt,-20pt)}]current bounding box.south west)
+            rectangle ([shift={(20pt,20pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

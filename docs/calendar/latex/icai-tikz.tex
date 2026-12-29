@@ -1,0 +1,71 @@
+% Shared preamble for the standalone ICAI-style TikZ figures.
+% Font and colors mirror the slides (src/css/custom.css) and the ICAI logo,
+% so the figures match the rest of the deck.
+% Compile figures with XeLaTeX, either from src/latex/ or from the project root.
+% (LuaLaTeX is avoided here: its font cache stores the font path relative to
+% the directory of the first build, which breaks builds from other folders.)
+
+% ---------------- Font (same as the slides: JetBrains Mono) ----------------
+% JetBrains Mono must be installed on the system (fontconfig finds it by name).
+% It is used for both the main and the mono family, so \ttfamily looks the same.
+% Math keeps the default LaTeX math font.
+\usepackage[no-math]{fontspec}
+% Weights 400 and 700, the same ones the slides load from Google Fonts.
+\setmainfont{JetBrains Mono}
+\setmonofont{JetBrains Mono}
+
+\usepackage{amsmath}
+
+% ---------------- Colors ----------------
+\usepackage{xcolor}
+% From the slides (src/css/custom.css)
+\definecolor{ICAIGold}{HTML}{E6B800}       % main accent: links, bullets, progress bar, Mermaid strokes
+\definecolor{ICAIGoldBright}{HTML}{FFCC00} % link hover
+\definecolor{ICAIGoldLight}{HTML}{FFF9C4}  % Mermaid node fill
+\definecolor{ICAIBlack}{HTML}{000000}      % headings and text
+\definecolor{ICAIDark}{HTML}{282C34}       % code block background (atom-one-dark)
+\definecolor{ICAIWhite}{HTML}{FFFFFF}      % slide background
+% From the ICAI / Comillas logo (src/images/icai_logo.png)
+\definecolor{ICAILogoGold}{HTML}{FFB71E}   % crest
+\definecolor{ICAIGray}{HTML}{52555B}       % "COMILLAS" lettering
+\definecolor{ICAIBlue}{HTML}{014593}       % ICAI band (secondary accent, use sparingly)
+\definecolor{ICAIRed}{HTML}{B90E49}        % ICADE band (warnings / negative values only)
+\definecolor{ICAISky}{HTML}{71A3D7}        % CIHS band (secondary groupings only)
+% Neutral grays
+\definecolor{ICAIGray2}{HTML}{8A8C90}
+\definecolor{ICAIGray3}{HTML}{BFC0C2}
+\definecolor{ICAIGray4}{HTML}{E4E4E5}
+\definecolor{ICAIGray5}{HTML}{F5F5F5}
+
+% ---------------- TikZ styles ----------------
+% Use the dvisvgm driver: figures are converted from .xdv to SVG (see Makefile).
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, backgrounds, calc}
+\tikzset{
+    % strong element (the focus of the figure): dark fill, white text
+    icai/target/.style={circle, draw=ICAIDark, fill=ICAIDark,
+        text=white, line width=1pt, minimum size=1.15cm, font=\bfseries},
+    % regular graph node; tint the fill with ICAIGold!<pct>!white
+    icai/neighbor/.style={circle, draw=ICAIGold, line width=1pt,
+        minimum size=0.95cm, font=\small\bfseries, text=ICAIBlack},
+    icai/panel/.style={draw=ICAIGray3, fill=ICAIGray5, line width=0.6pt,
+        rounded corners=6pt},
+    icai/paneltitle/.style={font=\small\bfseries, text=ICAIBlack,
+        anchor=north west, inner sep=4pt},
+    icai/score/.style={fill=white, draw=ICAIGray3, rounded corners=2pt,
+        inner sep=1.5pt, font=\scriptsize\bfseries, text=ICAIBlack},
+    icai/small/.style={font=\scriptsize, text=ICAIGray, align=center},
+    % process box, same look as the Mermaid nodes in the slides
+    icai/box/.style={draw=ICAIGold, fill=ICAIGoldLight, line width=0.8pt,
+        rounded corners=4pt, align=center, font=\small, inner sep=5pt,
+        text=ICAIBlack},
+    % highlighted box: solid gold, black text (white on gold is unreadable)
+    icai/highlight/.style={icai/box, fill=ICAIGold, draw=ICAIGold},
+    % dark box: actors / start and end points
+    icai/dark/.style={icai/box, fill=ICAIDark, draw=ICAIDark, text=white},
+    % external or out-of-scope element
+    icai/external/.style={icai/box, fill=white, draw=ICAIGray2, dashed},
+    icai/flow/.style={-{Stealth[length=2.5mm]}, line width=1.2pt, ICAIGray},
+    icai/aux/.style={-{Stealth[length=2.5mm]}, line width=1pt, dashed, ICAIGray2},
+}

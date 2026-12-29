@@ -1,0 +1,195 @@
+% !TeX TS-program = xelatex
+% Figure: course calendar, January to May 2027.
+% One panel per month, weeks start on Monday. Classes are on Tuesdays and
+% Wednesdays, from January 19th to April 28th, with no classes the week of
+% April 19th - 23rd. The final exam is on May 12th (no classes in May).
+% Theory classes are light gold, practice classes solid (dark) gold and the
+% final exam dark with white text.
+% Practice submission deadlines (11:59 pm, 13 days after each practice) get a dark ring.
+% The left column gives the course week of each row (weeks without classes
+% are skipped).
+% To change the dates, edit \firstMon, \lastDoy, \breakMon and \examDoy (days of the year).
+% Build: make figures (in docs/calendar/), or latexmk calendar.tex (in latex/).
+% Output: images/calendar.svg
+\documentclass[11pt, border=2pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+% Days of the year (2027)
+\def\firstMon{18}  % Monday, January 18th (start of course week W1)
+\def\lastDoy{118}  % Wednesday, April 28th (90 + 28), last class
+\def\breakMon{109} % Monday, April 19th (90 + 19): week without classes
+\def\examDoy{132}  % Wednesday, May 12th (120 + 12): final exam
+\def\isBreak#1{(#1 >= \breakMon && #1 < \breakMon + 7)}
+% Class weekdays (Monday = 0): Tuesday = 1, Wednesday = 2
+\def\isClassDay#1{(#1 == 1 || #1 == 2)}
+% Practice classes (days of the year): Feb 3 (31 + 3), Feb 17 (31 + 17), Mar 3 (59 + 3).
+% Every other class is theory.
+\def\isPractice#1{(#1 == 34 || #1 == 48 || #1 == 62)}
+% Each practice is due the day before two weeks later (13 days), until 11:59 pm:
+% Feb 16, Mar 2 and Mar 16.
+\def\isDue#1{\isPractice{(#1 - 13)}}
+
+% Sessions shown in the bottom panel, in class order: date/topic.
+% Wrap a topic in braces if it contains a comma or a slash.
+\def\sessions{
+    Tue Jan 19/{Introduction \& Unit 0},
+    Wed Jan 20/{Unit 1},
+    Tue Jan 26/{Unit 2}%
+}
+\def\scols{2}   % columns of the sessions panel
+\def\srow{0.62} % row height of the sessions panel
+
+\def\cs{0.72}  % cell size
+\def\pw{6.5}   % panel width
+\def\ph{6.25}  % panel height
+\def\gx{0.45}  % gap between panels
+
+\tikzset{
+    cal/cell/.style={minimum size=\cs cm - 0.1cm, inner sep=0pt,
+        rounded corners=2pt, font=\small, text=ICAIBlack},
+    cal/off/.style={cal/cell},
+    cal/weekend/.style={cal/cell, text=ICAIGray3},
+    cal/class/.style={cal/cell, fill=ICAIGoldLight, draw=ICAIGold, line width=0.6pt},
+    cal/start/.style={cal/cell, fill=ICAIGold, draw=ICAIGold, line width=0.6pt,
+        font=\small\bfseries},
+    % style of a day by kind (see \kind below)
+    cal/k0/.style={cal/off}, cal/k1/.style={cal/weekend},
+    cal/k2/.style={cal/class}, cal/k3/.style={cal/start}, cal/k4/.style={cal/exam},
+    % final exam: dark fill, white text
+    cal/exam/.style={cal/cell, fill=ICAIDark, draw=ICAIDark, line width=0.6pt,
+        text=white, font=\small\bfseries},
+    % submission deadline: dark ring drawn on top of the day
+    cal/due/.style={minimum size=\cs cm - 0.02cm, inner sep=0pt,
+        rounded corners=3pt, draw=ICAIDark, line width=1.6pt},
+    cal/head/.style={font=\scriptsize\bfseries, text=ICAIGray},
+    cal/headclass/.style={font=\scriptsize\bfseries, text=ICAIBlack},
+    cal/week/.style={font=\scriptsize\bfseries, text=ICAIGray},
+}
+
+\begin{document}
+\begin{tikzpicture}
+    % name / weekday of day 1 (Monday = 0) / days / day of the year before day 1 / panel column / panel row
+    \foreach \name/\off/\nd/\base/\px/\py in {
+            January/4/31/0/0/0, February/0/28/31/1/0, March/0/31/59/2/0,
+            April/3/30/90/0/1, May/5/31/120/1/1} {
+        \begin{scope}[shift={(\px*\pw + \px*\gx, -\py*\ph - \py*\gx)}]
+            % panel
+            \begin{scope}[on background layer]
+                \filldraw[icai/panel] (0, 0) rectangle (\pw, -\ph);
+            \end{scope}
+            \node[icai/paneltitle] at (0, 0) {\name\ 2027};
+
+            % weekday header (class days in black)
+            \foreach \w [count=\i from 0] in {M, T, W, T, F, S, S} {
+                \pgfmathtruncatemacro{\hc}{\isClassDay{\i} ? 1 : 0}
+                \ifnum\hc=1
+                    \node[cal/headclass] at (1.35 + \i*\cs, -0.95) {\w};
+                \else
+                    \node[cal/head] at (1.35 + \i*\cs, -0.95) {\w};
+                \fi
+            }
+            \node[cal/head] at (0.55, -0.95) {wk};
+
+            % days
+            \foreach \d in {1, ..., \nd} {
+                \pgfmathtruncatemacro{\idx}{\off + \d - 1}
+                \pgfmathtruncatemacro{\col}{mod(\idx, 7)}
+                \pgfmathtruncatemacro{\row}{floor(\idx / 7)}
+                \pgfmathtruncatemacro{\doy}{\base + \d}
+                % kind: 0 weekday without class, 1 weekend, 2 theory, 3 practice, 4 final exam
+                \pgfmathtruncatemacro{\kind}{\doy == \examDoy ? 4 : (\col > 4 ? 1 :
+                    (\doy < \firstMon || \doy > \lastDoy || \isBreak{\doy}
+                     || !\isClassDay{\col} ? 0 :
+                    (\isPractice{\doy} ? 3 : 2)))}
+                \tikzset{cal/now/.estyle={cal/k\kind}}
+                \node[cal/now] at (1.35 + \col*\cs, -1.6 - \row*\cs) {\d};
+                \pgfmathtruncatemacro{\due}{\isDue{\doy} ? 1 : 0}
+                \ifnum\due=1
+                    \node[cal/due] at (1.35 + \col*\cs, -1.6 - \row*\cs) {};
+                \fi
+            }
+
+            % course week of each row (from the Monday of the row)
+            \pgfmathtruncatemacro{\nrows}{ceil((\off + \nd) / 7)}
+            \foreach \r in {1, ..., \nrows} {
+                \pgfmathtruncatemacro{\mon}{\base - \off + 1 + 7*(\r - 1)}
+                % label only rows with a class day of this month inside the course,
+                % skipping the week without classes
+                \pgfmathtruncatemacro{\show}{\mon >= \firstMon && \mon <= \lastDoy
+                    && \mon != \breakMon
+                    && \mon + 2 > \base && \mon + 1 <= \base + \nd ? 1 : 0}
+                \ifnum\show=1
+                    \pgfmathtruncatemacro{\wk}{(\mon - \firstMon)/7 + 1
+                        - (\mon > \breakMon ? 1 : 0)}
+                    \node[cal/week] at (0.55, {-1.6 - (\r - 1)*\cs}) {W\wk};
+                \fi
+            }
+        \end{scope}
+    }
+
+    % ---------------- Legend (sixth slot) ----------------
+    \begin{scope}[shift={(2*\pw + 2*\gx, -\ph - \gx)}]
+        \begin{scope}[on background layer]
+            \filldraw[icai/panel] (0, 0) rectangle (\pw, -\ph);
+        \end{scope}
+        \node[icai/paneltitle] at (0, 0) {Legend};
+
+        % same spacing as the calendar cells (\cs)
+        \foreach \i/\sty/\d/\txt in {
+                0/start/3/Practice,
+                1/class/26/Theory,
+                2/exam/12/Final exam (TBD),
+                3/off/25/No Class,
+                4/weekend/23/Weekend} {
+            \node[cal/\sty] at (0.75, -0.95 - \i*\cs) {\d};
+            \node[anchor=west, font=\small, text=ICAIBlack] at (1.3, -0.95 - \i*\cs) {\txt};
+        }
+        \node[cal/class] at (0.75, -0.95 - 5*\cs) {16};
+        \node[cal/due] at (0.75, -0.95 - 5*\cs) {};
+        \node[anchor=west, font=\small, text=ICAIBlack] at (1.3, -0.95 - 5*\cs)
+            {Practice due 11:59 pm};
+        \node[cal/week] at (0.75, -0.95 - 6*\cs) {W1};
+        \node[anchor=west, font=\small, text=ICAIBlack] at (1.3, -0.95 - 6*\cs) {Course Week};
+
+        \node[icai/small, anchor=south] at (\pw/2, -\ph + 0.15)
+            {\textbf{28 classes: 25 theory, 3 practice}};
+    \end{scope}
+
+    % ---------------- Sessions (full width, below the months) ----------------
+    \pgfmathsetmacro{\fw}{3*\pw + 2*\gx}   % full width
+    \pgfmathsetmacro{\colw}{\fw / \scols}  % column width
+    % count the sessions
+    \gdef\nsess{0}
+    \foreach \s in \sessions {\pgfmathtruncatemacro{\n}{\nsess + 1}\xdef\nsess{\n}}
+    \pgfmathtruncatemacro{\nsrows}{ceil(\nsess / \scols)}
+    \begin{scope}[shift={(0, -2*\ph - 2*\gx)}]
+        \pgfmathsetmacro{\sh}{1.05 + (\nsrows - 1)*\srow + 0.5}
+        \begin{scope}[on background layer]
+            \filldraw[icai/panel] (0, 0) rectangle (\fw, -\sh);
+        \end{scope}
+        \node[icai/paneltitle] at (0, 0) {Sessions};
+
+        % column-major order: fill the first column, then the next one
+        \foreach \date/\topic [count=\k from 0] in \sessions {
+            \pgfmathtruncatemacro{\c}{floor(\k / \nsrows)}
+            \pgfmathtruncatemacro{\r}{mod(\k, \nsrows)}
+            \pgfmathtruncatemacro{\num}{\k + 1}
+            \pgfmathsetmacro{\x}{0.35 + \c*\colw}
+            \pgfmathsetmacro{\y}{-1.05 - \r*\srow}
+            \node[icai/score, minimum width=0.6cm, anchor=west] at (\x, \y) {\num};
+            \node[anchor=west, font=\small\bfseries, text=ICAIBlack] at (\x + 0.8, \y) {\date};
+            \node[anchor=west, font=\small, text=ICAIBlack] at (\x + 3.6, \y) {\topic};
+        }
+    \end{scope}
+
+    % ---------------- White background (20pt margin around the panels) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-20pt,-20pt)}]current bounding box.south west)
+            rectangle ([shift={(20pt,20pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

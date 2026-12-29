@@ -1,0 +1,69 @@
+% !TeX TS-program = xelatex
+% Figure: the gradient of ReLU, a step function.
+% d/dx ReLU(x) = 0 for x < 0 and 1 for x > 0. It is undefined at x = 0
+% (open circles); PyTorch uses 0 there.
+% Same size and style as relu.tex, so both figures can be shown together.
+% Build: make figures (in chapter2/), or latexmk relu_grad.tex (in latex/).
+% Output: images/relu_grad.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    rl/grid/.style={ICAIGray4, line width=0.5pt},
+    rl/axis/.style={-{Stealth[length=2mm]}, line width=0.8pt, ICAIGray},
+    rl/tick/.style={font=\scriptsize, text=ICAIGray, inner sep=2pt},
+    rl/curve/.style={line width=2pt, ICAIGold, line cap=round},
+    rl/note/.style={icai/box, font=\small, inner sep=4pt},
+    rl/open/.style={circle, draw=ICAIGold, fill=white, line width=1.4pt,
+        inner sep=0pt, minimum size=7pt},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+% y unit chosen so the plot has the same height as relu.tex (8 x 0.6cm).
+\begin{tikzpicture}[x=0.6cm, y=2.4cm]
+    \def\xmin{-6} \def\xmax{6} \def\ymin{-0.5} \def\ymax{1.5}
+
+    % ---------------- Grid and axes ----------------
+    \begin{scope}[on background layer]
+        \foreach \x in {-6,-4,...,6}
+            \draw[rl/grid] (\x, \ymin) -- (\x, \ymax);
+        \foreach \y in {-0.5,0,0.5,1,1.5}
+            \draw[rl/grid] (\xmin, \y) -- (\xmax, \y);
+    \end{scope}
+    \draw[rl/axis] (\xmin-0.4, 0) -- (\xmax+0.6, 0)
+        node[right, font=\small, text=ICAIBlack] {$x$};
+    \draw[rl/axis] (0, \ymin-0.1) -- (0, \ymax+0.15)
+        node[above, font=\small, text=ICAIBlack] {$\partial\,\mathrm{ReLU}(x) / \partial x$};
+
+    \foreach \x in {-6,-4,-2,2,4,6}
+        \node[rl/tick, below] at (\x, 0) {$\x$};
+    \node[rl/tick, left, xshift=-4pt] at (0, 1) {$1$};
+    \node[rl/tick, below left] at (0, 0) {$0$};
+
+    % ---------------- Gradient (step) ----------------
+    \draw[rl/curve] (\xmin, 0) -- (-0.15, 0);
+    \draw[rl/curve] (0.15, 1) -- (\xmax, 1);
+    \node[rl/open] at (0, 0) {};
+    \node[rl/open] at (0, 1) {};
+
+    % ---------------- Regions ----------------
+    \node[rl/note, anchor=south] at (-3.4, 0.12)
+        {$x < 0$: gradient $0$\\[1pt]{\scriptsize nothing flows back}};
+    \node[rl/note, anchor=north] at (3.4, 0.88)
+        {$x > 0$: gradient $1$\\[1pt]{\scriptsize passed through}};
+
+    % ---------------- Undefined at zero ----------------
+    \draw[icai/aux] (2.0, -0.32) node[icai/small, anchor=west, xshift=1pt]
+        {undefined at $x = 0$\\(PyTorch uses $0$)} -- (0.3, -0.07);
+
+    % ---------------- White background (2pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-2pt,-2pt)}]current bounding box.south west)
+            rectangle ([shift={(2pt,2pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

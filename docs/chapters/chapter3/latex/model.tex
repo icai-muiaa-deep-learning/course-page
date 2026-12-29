@@ -1,0 +1,63 @@
+% !TeX TS-program = xelatex
+% Figure: how a model is built, as described in chapter 2 ("Model").
+% A model is a stack of generic layers; each layer is one transformation f_i.
+% The input (tabular data, images or text) goes through every layer in order,
+% and the composition of all of them gives the output (a number for
+% regression, a class for classification).
+% Build: make figures (in chapter2/), or latexmk model.tex (in latex/).
+% Output: images/model.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    md/end/.style={icai/dark, minimum width=2.2cm, minimum height=1.3cm},
+    md/layer/.style={icai/box, minimum width=2.3cm, minimum height=1.3cm},
+    md/hid/.style={icai/small, above=1pt},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+\begin{tikzpicture}
+    \def\xIn{0} \def\xA{3.9} \def\xB{7.1} \def\xN{11.3} \def\xOut{15.2}
+
+    % ---------------- Model panel ----------------
+    \begin{scope}[on background layer]
+        \filldraw[icai/panel] (\xA-1.75, -2.05) rectangle (\xN+1.75, 1.6);
+    \end{scope}
+    \node[icai/paneltitle] at (\xA-1.75, 1.6) {Model};
+
+    % ---------------- Input, layers, output ----------------
+    \node[md/end]   (in)  at (\xIn, 0)  {\textbf{Input}\\$\mathbf{x}$};
+    \node[md/layer] (l1)  at (\xA, 0)   {\textbf{Layer 1}\\$f_1$};
+    \node[md/layer] (l2)  at (\xB, 0)   {\textbf{Layer 2}\\$f_2$};
+    \node[font=\Large\bfseries, text=ICAIGray] (dots) at ({(\xB+\xN)/2}, 0) {$\cdots$};
+    \node[md/layer] (ln)  at (\xN, 0)   {\textbf{Layer N}\\$f_N$};
+    \node[md/end]   (out) at (\xOut, 0) {\textbf{Output}\\$\hat{y}$};
+
+    \node[icai/small, below=2mm of in]  {tabular data,\\images or text};
+    \node[icai/small, below=2mm of out] {number (regression)\\or class\\(classification)};
+    \node[icai/small, below=1.5mm of l2] {each layer is one\\transformation};
+
+    % ---------------- Flow ----------------
+    \draw[icai/flow] (in)   -- node[md/hid] {$\mathbf{x}$}   (l1);
+    \draw[icai/flow] (l1)   -- node[md/hid] {$\mathbf{h}_1$} (l2);
+    \draw[icai/flow] (l2)   -- node[md/hid] {$\mathbf{h}_2$} (dots);
+    \draw[icai/flow] (dots) -- (ln);
+    \draw[icai/flow] (ln)   -- (out);
+
+    % ---------------- Composition ----------------
+    \node[icai/highlight, anchor=north, inner sep=6pt] (eq) at ({(\xA+\xN)/2}, -2.5)
+        {$\hat{y} = f_N(\cdots f_2(f_1(\mathbf{x})))$};
+    \node[icai/small, below=1.5mm of eq]
+        {stacking simple layers builds one complex transformation};
+
+    % ---------------- White background (2pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-2pt,-2pt)}]current bounding box.south west)
+            rectangle ([shift={(2pt,2pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

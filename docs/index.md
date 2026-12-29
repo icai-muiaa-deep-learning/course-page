@@ -4,164 +4,58 @@ icon: lucide/rocket
 
 # Welcome to Deep Learning
 
-This website is the documentation of the deep learning class. Here you will find everything
+This website is the official site for the Deep Learning Course for the [Master in Applied AI](https://www.comillas.edu/postgrados/master-universitario-en-inteligencia-artificial-aplicada/) (MUIAA) at ICAI. Here you will find anything you need to know about the Course. In the following Sections we will explain general information about the Course and what resources you have in this website.
 
-Here are the [slides](slides/unit1/index.html)
+## Course Information
 
-Here are the [slides in pdf](slides/unit1/index.html?print-pdf)
+In this Section we provide some information related to the Course, like the Syllabus or the Calendar.
 
-## Examples
+### Syllabus
 
-### Admonitions
-
-> Go to [documentation](https://zensical.org/docs/authoring/admonitions/)
-
-!!! note
-
-    This is a **note** admonition. Use it to provide helpful information.
-
-!!! warning
-
-    This is a **warning** admonition. Be careful!
-
-### Details
-
-> Go to [documentation](https://zensical.org/docs/authoring/admonitions/#collapsible-blocks)
-
-??? info "Click to expand for more info"
-
-    This content is hidden until you click to expand it.
-    Great for FAQs or long explanations.
-
-## Code Blocks
-
-> Go to [documentation](https://zensical.org/docs/authoring/code-blocks/)
-
-``` python hl_lines="2" title="Code blocks"
-def greet(name):
-    print(f"Hello, {name}!") # (1)!
-
-greet("Python")
-```
-
-1.  > Go to [documentation](https://zensical.org/docs/authoring/code-blocks/#code-annotations)
-
-    Code annotations allow to attach notes to lines of code.
-
-Code can also be highlighted inline: `#!python print("Hello, Python!")`.
-
-## Content tabs
-
-> Go to [documentation](https://zensical.org/docs/authoring/content-tabs/)
-
-=== "Python"
-
-    ``` python
-    print("Hello from Python!")
-    ```
-
-=== "Rust"
-
-    ``` rs
-    println!("Hello from Rust!");
-    ```
-
-## Diagrams
-
-> Go to [documentation](https://zensical.org/docs/authoring/diagrams/)
-
-``` mermaid
-graph LR
-  A[Start] --> B{Error?};
-  B -->|Yes| C[Hmm...];
-  C --> D[Debug];
-  D --> B;
-  B ---->|No| E[Yay!];
-```
-
-## Footnotes
-
-> Go to [documentation](https://zensical.org/docs/authoring/footnotes/)
-
-Here's a sentence with a footnote.[^1]
-
-Hover it, to see a tooltip.
-
-[^1]: This is the footnote.
+Here we provide a Syllabus of the different topics we will study throughout the Course:
 
 
-## Formatting
+| Unit | Lab | Lab Submission | Notes | Slides | Recording |
+| --- | --- | --- | --- | --- | --- |
+| Introduction | - | - | [Chapter 0](chapters/chapter0/main.md) | Unit 0 | - |
+| Foundations of Neural Networks | - | - | [Chapter 1](chapters/chapter1/main.md) | [Unit 1](slides/unit1/index.html) | - |
+| Deep Learning Frameworks | - | - | [Chapter 2](chapters/chapter2/main.md) | - | - |
 
-> Go to [documentation](https://zensical.org/docs/authoring/formatting/)
 
-- ==This was marked (highlight)==
-- ^^This was inserted (underline)^^
-- ~~This was deleted (strikethrough)~~
-- H~2~O
-- A^T^A
-- ++ctrl+alt+del++
+### Calendar
 
-## Icons, Emojis
+The course runs from January 19th to April 28th, 2027, with classes on Tuesdays and Wednesdays (28 classes). There are no classes the week of April 19th, nor in May. Practice classes are shown in dark yellow and theory classes in light yellow. Each practice must be submitted by 11:59 pm on the day before its class two weeks later (a Tuesday); submission deadlines have a dark outline.
 
-> Go to [documentation](https://zensical.org/docs/authoring/icons-emojis/)
+<figure markdown="span">
+  ![Course calendar](./calendar/images/calendar.svg){ .full-width }
+  <figcaption>Course calendar, January to May 2027</figcaption>
+</figure>
 
-* :sparkles: `:sparkles:`
-* :rocket: `:rocket:`
-* :tada: `:tada:`
-* :memo: `:memo:`
-* :eyes: `:eyes:`
+!!! warning "Final Exam Date"
+    As you may know the date of the Final Exam is not decided yet and will not be until April. For now, the date in the calendar is just a random date in the middle of the official Exam dates of the university.
 
-## Maths
+If you want to check anything else about the University Calendar, we also leave here the [University Calendar of 2026/2027](https://sp.upcomillas.es/centros/facultades/ICAI/Documentos%20ICAI/Calendario%20Acad%C3%A9mico%20ICAI/Calendario%20Acad%C3%A9mico%20ICAI%202026-27.pdf).
 
-> Go to [documentation](https://zensical.org/docs/authoring/math/)
+### Grades
 
-$$
-\cos x=\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k)!}x^{2k}
-$$
+This page contains all the Course information since it is much easier to organize. However, we don't have a proper system to communicate grades here. Therefore, grades will be uploaded in the Moodle page of the Course.
 
-!!! warning "Needs configuration"
-    Note that MathJax is included via a `script` tag on this page and is not
-    configured in the generated default configuration to avoid including it
-    in a pages that do not need it. See the documentation for details on how
-    to configure it on all your pages if they are more Maths-heavy than these
-    simple starter pages.
+## Resources
 
-<script id="MathJax-script" src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [["\\(", "\\)"]],
-      displayMath: [["\\[", "\\]"]],
-      processEscapes: true,
-      processEnvironments: true
-    },
-    options: {
-      ignoreHtmlClass: ".*|",
-      processHtmlClass: "arithmatex"
-    }
-  };
+In this Section we will describe what available resources you have for this Course. The main ones would be:
 
-  document$.subscribe(() => {
-    MathJax.startup.output.clearCache()
-    MathJax.typesetClear()
-    MathJax.texReset()
-    MathJax.typesetPromise()
-  })
-</script>
+- Slides: This will be the Slides used during class. You have them already available to download them.
+- Notes: This are the Notes of the Course. They are a summary of material of different books and paper. We have created them so you have a material that is adapted to the contents and difficulty of the Course.
+- Recordings: This are pre-recorded recordings about the content of the Course. They do not substitute in-person classes and are just support material.
 
-## Task Lists
+### Slides
 
-> Go to [documentation](https://zensical.org/docs/authoring/lists/#using-task-lists)
+Here you will find all the Slides for the different units. You have the Slides available in HTML (which tend to have better quality visualizations) and the PDF ones (better to print). Here you have a table with the links of all the Slides:
 
-* [x] Install Zensical
-* [x] Configure `zensical.toml`
-* [x] Write amazing documentation
-* [ ] Deploy anywhere
+| Unit | HTML | PDF |
+| --- | --- | --- |
+| Foundations of Neural Networks | [HTML Unit 1](slides/unit1/index.html) | [PDF Unit 1](slides/unit1/index.html?print-pdf) |
 
-## Tooltips
+!!! tip "Work in Progress"
+    Since this is the first year of this Course some of the Slides are not ready yet. We will try to have all of them available for you before the class, so you can print them or check before going over them in class.
 
-> Go to [documentation](https://zensical.org/docs/authoring/tooltips/)
-
-[Hover me][example]
-
-  [example]: https://example.com "I'm a tooltip!"

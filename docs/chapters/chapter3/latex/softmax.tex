@@ -1,0 +1,87 @@
+% !TeX TS-program = xelatex
+% Figure: the softmax, step by step, for one example with 4 classes.
+% Logits z = (2.0, 1.0, 0.1, -1.0) -> exp(z) = (7.39, 2.72, 1.11, 0.37),
+% sum = 11.58 -> p = exp(z) / sum = (0.64, 0.23, 0.10, 0.03), which add up to 1.
+% Like the sigmoid outputs, these are probability-like scores, not calibrated
+% probabilities. Same style as logits.tex.
+% Build: make figures (in chapter3/), or latexmk softmax.tex (in latex/).
+% Output: images/softmax.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    sm/cell/.style={rectangle, draw=ICAIGray3, line width=0.6pt, inner sep=0pt,
+        minimum width=1.3cm, minimum height=0.62cm, font=\small\bfseries,
+        text=ICAIBlack},
+    sm/plain/.style={sm/cell, fill=white},
+    sm/class/.style={font=\small, text=ICAIGray, anchor=east},
+    sm/track/.style={fill=ICAIGray4, draw=none, rounded corners=1pt},
+    sm/bar/.style={fill=ICAIGold, draw=none, rounded corners=1pt},
+    sm/head/.style={font=\small\bfseries, text=ICAIBlack, align=center},
+    sm/sub/.style={icai/small},
+    sm/op/.style={icai/highlight, minimum width=1.5cm, minimum height=1.0cm},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+\begin{tikzpicture}
+    \def\xZ{0} \def\xE{4.6} \def\xP{9.2}
+    \def\xBar{10.15} \def\barlen{1.8}
+    \def\dy{0.62}
+    \def\top{1.6} \def\bot{-1.6}
+
+    % ---------------- Column panels ----------------
+    \begin{scope}[on background layer]
+        \filldraw[icai/panel] (\xZ-1.05, \bot) rectangle (\xZ+1.05, \top);
+        \filldraw[icai/panel] (\xE-1.05, \bot) rectangle (\xE+1.05, \top);
+        \filldraw[icai/panel] (\xP-1.05, \bot) rectangle (\xBar+\barlen+0.35, \top);
+    \end{scope}
+    \def\xPc{(\xP-1.05+\xBar+\barlen+0.35)/2}
+    \node[sm/head] at (\xZ, \top+0.8) {Logits $z_i$};
+    \node[sm/sub]  at (\xZ, \top+0.3) {any real number};
+    \node[sm/head] at (\xE, \top+0.8) {$e^{z_i}$};
+    \node[sm/sub]  at (\xE, \top+0.3) {always positive};
+    \node[sm/head] at ({\xPc}, \top+0.8) {Probability-like scores $p_i$};
+    \node[sm/sub]  at ({\xPc}, \top+0.3) {in $(0, 1)$ and they add up to $1$};
+
+    % ---------------- One row per class ----------------
+    \foreach \z/\e/\p [count=\i] in {2.0/7.39/0.64, 1.0/2.72/0.23,
+                                     0.1/1.11/0.10, -1.0/0.37/0.03} {
+        \pgfmathsetmacro{\y}{(2.5-\i)*\dy}
+        \pgfmathsetmacro{\pct}{int(15 + 85*\p)}
+        \node[sm/class] at (\xZ-1.2, \y) {class \i};
+        \node[sm/plain] at (\xZ, \y) {$\z$};
+        \node[sm/plain] at (\xE, \y) {$\e$};
+        \node[sm/cell, fill=ICAIGold!\pct!white] at (\xP, \y) {$\p$};
+        \fill[sm/track] (\xBar, \y-0.11) rectangle ++(\barlen, 0.22);
+        \fill[sm/bar]   (\xBar, \y-0.11) rectangle ++({\barlen*\p}, 0.22);
+    }
+    \node[icai/small, anchor=south] at (\xBar, \top-0.42) {$0$};
+    \node[icai/small, anchor=south] at (\xBar+\barlen, \top-0.42) {$1$};
+
+    % ---------------- Operations ----------------
+    \node[sm/op] (exp) at ({(\xZ+\xE)/2}, 0) {$\exp$};
+    \node[sm/op] (div) at ({(\xE+\xP)/2}, 0) {$\div$ sum};
+    \draw[icai/flow] (\xZ+1.05, 0) -- (exp);
+    \draw[icai/flow] (exp) -- (\xE-1.05, 0);
+    \draw[icai/flow] (\xE+1.05, 0) -- (div);
+    \draw[icai/flow] (div) -- (\xP-1.05, 0);
+
+    % ---------------- Notes ----------------
+    \node[sm/sub, anchor=north] at (\xE, \bot-0.15)
+        {sum of all $e^{z_j}$ = $11.58$};
+    \node[sm/sub, anchor=north] at ({\xPc}, \bot-0.15)
+        {$0.64 + 0.23 + 0.10 + 0.03 = 1$\\predicted class: class 1};
+    \node[sm/sub, anchor=north] at (\xZ, \bot-0.15)
+        {one logit per class};
+
+    % ---------------- White background (2pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-2pt,-2pt)}]current bounding box.south west)
+            rectangle ([shift={(2pt,2pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

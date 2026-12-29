@@ -1,0 +1,59 @@
+% !TeX TS-program = xelatex
+% Figure: a perceptron with two inputs and a bias input.
+% The inputs x1, x2 and the bias input x0 = 1 are weighted by w1, w2, w0,
+% summed, and passed through the activation f to give the output y.
+% Build: make figures (in the root), or latexmk perceptron.tex (in latex/).
+% Output: images/perceptron.svg
+\documentclass[11pt, border=2pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    pc/input/.style={icai/neighbor, fill=ICAIGoldLight, minimum size=1.15cm,
+        font=\bfseries},
+    pc/bias/.style={icai/neighbor, draw=ICAIGray2, dashed, fill=white,
+        minimum size=1.15cm, font=\bfseries},
+    pc/weight/.style={icai/score, font=\small\bfseries},
+    pc/edge/.style={icai/flow, line width=1pt},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+\begin{tikzpicture}
+    % ---------------- Nodes ----------------
+    \node[pc/input] (x1) at (0,  2.2) {$x_1$};
+    \node[pc/input] (x2) at (0,  0)   {$x_2$};
+    \node[pc/bias]  (x0) at (0, -2.2) {$x_0$};
+    \node[icai/small, below=1mm of x0] {bias input\\$x_0 = 1$};
+
+    \node[icai/target, minimum size=1.4cm, font=\Large] (sum) at (4.2, 0) {$\Sigma$};
+    \node[icai/highlight, minimum width=1.4cm, minimum height=1.4cm,
+          font=\Large] (act) at (7.0, 0) {$f$};
+    \node[pc/input, minimum size=1.4cm, fill=ICAIGold] (y) at (9.8, 0) {$y$};
+
+    \node[icai/small, below=1mm of sum] {weighted\\sum};
+    \node[icai/small, below=1mm of act] {activation};
+    \node[icai/small, below=1mm of y]   {output};
+
+    % ---------------- Weighted inputs ----------------
+    \draw[pc/edge] (x1) -- node[pc/weight, pos=0.45] {$w_1$} (sum);
+    \draw[pc/edge] (x2) -- node[pc/weight, pos=0.45] {$w_2$} (sum);
+    \draw[pc/edge] (x0) -- node[pc/weight, pos=0.45] {$w_0$} (sum);
+
+    % ---------------- Sum, activation, output ----------------
+    \draw[icai/flow] (sum) -- node[icai/small, above] {$z$} (act);
+    \draw[icai/flow] (act) -- (y);
+
+    % ---------------- Equation ----------------
+    \node[icai/box, anchor=north, minimum width=9.6cm] at (6.4, -1.9)
+        {$z = w_0 x_0 + w_1 x_1 + w_2 x_2 \qquad y = f(z)$};
+
+    % ---------------- White background (20pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-20pt,-20pt)}]current bounding box.south west)
+            rectangle ([shift={(20pt,20pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

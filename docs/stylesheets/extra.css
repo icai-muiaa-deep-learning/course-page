@@ -11,3 +11,52 @@ body {
   display: block;
   margin: 0 auto;
 }
+
+/* Content images: centered, with slightly rounded corners.
+   Scoped to page content (.md-typeset) so the header logo is not affected,
+   and emoji images are skipped so they stay inline with the text. */
+.md-typeset img:not(.emojione):not(.twemoji):not(.gemoji) {
+  display: block;
+  margin: 1em auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Opt-in: stretch an image to the full text width, e.g.
+   ![Alt](image.svg){ .full-width }. SVGs scale without losing quality. */
+.md-typeset img.full-width {
+  width: 100%;
+}
+
+/* Opt-in: 80% of the text width, centered: ![Alt](image.svg){ .width-80 } */
+.md-typeset img.width-80 {
+  width: 80%;
+}
+
+/* Figures shrink to fit their content, so widen the ones holding such images. */
+.md-typeset figure:has(img.full-width, img.width-80) {
+  width: 100%;
+}
+
+/* Keep figure captions close to their image. */
+.md-typeset figure img:not(.emojione):not(.twemoji):not(.gemoji) {
+  margin-bottom: 0.3em;
+}
+
+.md-typeset figure figcaption {
+  margin-top: 0;
+}
+
+/* Light mode palette (primary/accent = "custom" in zensical.toml):
+   dark header like the figures, dark gold links readable on white (4.9:1). */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color:        #282C34;  /* header and nav bar */
+  --md-primary-fg-color--light: #52555B;
+  --md-primary-fg-color--dark:  #000000;
+  --md-primary-bg-color:        #FFFFFF;  /* text on the header */
+  --md-primary-bg-color--light: #FFFFFFB3;
+  --md-accent-fg-color:         #8C6D00;  /* hover and active elements */
+  --md-accent-fg-color--transparent: #8C6D001A;
+  --md-typeset-a-color:         #8C6D00;  /* links */
+}

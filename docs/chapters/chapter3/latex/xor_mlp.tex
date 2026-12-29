@@ -1,0 +1,90 @@
+% !TeX TS-program = xelatex
+% Figure: a two-layer perceptron that solves XOR, with step activations
+% (output 1 if z >= 0, else 0).
+%   h1 = step(x1 + x2 - 0.5)   (OR)
+%   h2 = step(x1 + x2 - 1.5)   (AND)
+%   y  = step(h1 - h2 - 0.5)   (OR and not AND = XOR)
+% (a) the network with its weights and biases, (b) the truth table.
+% The two hidden units are the two dashed lines of images/logic_gates.svg.
+% Build: make figures (in chapter3/), or latexmk xor_mlp.tex (in latex/).
+% Output: images/xor_mlp.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+\usepackage{array}
+
+\tikzset{
+    xm/input/.style={icai/neighbor, fill=ICAIGoldLight, minimum size=1.1cm},
+    xm/hidden/.style={icai/neighbor, fill=white, minimum size=1.1cm},
+    xm/output/.style={icai/neighbor, fill=ICAIGold, minimum size=1.1cm},
+    xm/edge/.style={-{Stealth[length=2mm]}, line width=1pt, ICAIGray},
+    xm/w/.style={icai/score},
+    xm/gate/.style={font=\small\bfseries, text=ICAIBlack},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+\begin{tikzpicture}
+    \def\xI{0} \def\xH{3.8} \def\xO{7.6}
+    \def\xT{12.9} % centre of the truth table
+
+    % ---------------- Panels ----------------
+    \begin{scope}[on background layer]
+        \filldraw[icai/panel] (-1.3, -3.9) rectangle (9.0, 3.55);
+        \node[icai/paneltitle] at (-1.3, 3.55) {(a) Two-layer perceptron};
+        \filldraw[icai/panel] (9.6, -3.9) rectangle (16.2, 3.55);
+        \node[icai/paneltitle] at (9.6, 3.55) {(b) Truth table};
+    \end{scope}
+
+    % ---------------- Network ----------------
+    \node[xm/input]  (x1) at (\xI,  1.2) {$x_1$};
+    \node[xm/input]  (x2) at (\xI, -1.2) {$x_2$};
+    \node[xm/hidden] (h1) at (\xH,  1.2) {$h_1$};
+    \node[xm/hidden] (h2) at (\xH, -1.2) {$h_2$};
+    \node[xm/output] (y)  at (\xO,  0)   {$y$};
+
+    \draw[xm/edge] (x1) -- node[xm/w, pos=0.28] {$1$} (h1);
+    \draw[xm/edge] (x2) -- node[xm/w, pos=0.28] {$1$} (h2);
+    \draw[xm/edge] (x1) -- node[xm/w, pos=0.22] {$1$} (h2);
+    \draw[xm/edge] (x2) -- node[xm/w, pos=0.22] {$1$} (h1);
+    \draw[xm/edge] (h1) -- node[xm/w, pos=0.45] {$1$} (y);
+    \draw[xm/edge] (h2) -- node[xm/w, pos=0.45] {$-1$} (y);
+
+    \node[xm/gate, above=0.12cm of h1] {OR};
+    \node[xm/gate, below=0.12cm of h2] {AND};
+    \node[icai/score, below=0.1cm of h1] {$b = -0.5$};
+    \node[icai/score, above=0.1cm of h2] {$b = -1.5$};
+    \node[xm/gate, above=0.12cm of y] {XOR};
+    \node[icai/score, below=0.1cm of y] {$b = -0.5$};
+
+    \node[icai/small] at (\xI, 2.75) {input};
+    \node[icai/small] at (\xH, 2.75) {hidden};
+    \node[icai/small] at (\xO, 2.75) {output};
+
+    \node[icai/box, anchor=north] at ({(\xI+\xO)/2}, -2.7)
+        {step activation: $1$ if $z \geq 0$, else $0$};
+
+    % ---------------- Truth table ----------------
+    \node[font=\small, text=ICAIBlack] at (\xT, -0.1) {%
+        \renewcommand{\arraystretch}{1.45}%
+        \begin{tabular}{cc!{\color{ICAIGray3}\vrule}cc!{\color{ICAIGray3}\vrule}c}
+            $x_1$ & $x_2$ & $h_1$ & $h_2$ & $y$ \\
+                  &       & \textbf{OR} & \textbf{AND} & \textbf{XOR} \\
+            \hline
+            0 & 0 & 0 & 0 & 0 \\
+            0 & 1 & 1 & 0 & \textbf{1} \\
+            1 & 0 & 1 & 0 & \textbf{1} \\
+            1 & 1 & 1 & 1 & 0 \\
+        \end{tabular}};
+    \node[icai/small, anchor=north] at (\xT, -2.8)
+        {$y = 1$ when OR is true\\and AND is false};
+
+    % ---------------- White background (20pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-20pt,-20pt)}]current bounding box.south west)
+            rectangle ([shift={(20pt,20pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}
