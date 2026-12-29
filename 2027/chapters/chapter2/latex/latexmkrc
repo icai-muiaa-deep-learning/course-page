@@ -1,0 +1,8 @@
+# latexmk settings for the standalone figures (used when running latexmk in latex/).
+# XeLaTeX writes only the .xdv file; the Makefile converts it to SVG with dvisvgm.
+# All build files, including the .xdv, go to build/.
+$pdf_mode = 0;          # no PDF
+$dvi_mode = 0;
+$xdv_mode = 1;          # XeLaTeX -> .xdv (see eri-tikz.tex for why not LuaLaTeX)
+$out_dir  = 'build';
+$aux_dir  = 'build';

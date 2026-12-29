@@ -1,0 +1,76 @@
+% !TeX TS-program = xelatex
+% Figure: the LeakyReLU function.
+% LeakyReLU(x) = x for x >= 0 and negative_slope * x otherwise.
+% The negative part has a small slope instead of being flat, so its gradient
+% is never 0 and the neuron cannot die. The slope is drawn as 0.2 so it is
+% visible; PyTorch's default negative_slope is 0.01.
+% Same axes and style as relu.tex, so both figures can be compared.
+% Build: make figures (in chapter3/), or latexmk leaky_relu.tex (in latex/).
+% Output: images/leaky_relu.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    rl/grid/.style={ICAIGray4, line width=0.5pt},
+    rl/axis/.style={-{Stealth[length=2mm]}, line width=0.8pt, ICAIGray},
+    rl/tick/.style={font=\scriptsize, text=ICAIGray, inner sep=2pt},
+    rl/curve/.style={line width=2pt, ICAIGold, line cap=round},
+    rl/relu/.style={line width=1.2pt, ICAIGray2, dashed},
+    rl/note/.style={icai/box, font=\small, inner sep=4pt},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+\begin{tikzpicture}[x=0.6cm, y=0.6cm]
+    \def\xmin{-6} \def\xmax{6} \def\ymin{-2} \def\ymax{6}
+    \def\slope{0.2}
+
+    % ---------------- Grid and axes ----------------
+    \begin{scope}[on background layer]
+        \foreach \x in {-6,-4,...,6}
+            \draw[rl/grid] (\x, \ymin) -- (\x, \ymax);
+        \foreach \y in {-2,0,...,6}
+            \draw[rl/grid] (\xmin, \y) -- (\xmax, \y);
+    \end{scope}
+    \draw[rl/axis] (\xmin-0.4, 0) -- (\xmax+0.6, 0)
+        node[right, font=\small, text=ICAIBlack] {$x$};
+    \draw[rl/axis] (0, \ymin-0.4) -- (0, \ymax+0.6)
+        node[above, font=\small, text=ICAIBlack] {$\mathrm{LeakyReLU}(x)$};
+
+    % negative x ticks go above the axis, since the curve runs below it there
+    \foreach \x in {-6,-4,-2}
+        \node[rl/tick, above] at (\x, 0) {$\x$};
+    \foreach \x in {2,4,6}
+        \node[rl/tick, below] at (\x, 0) {$\x$};
+    \foreach \y in {-2,2,4,6}
+        \node[rl/tick, left] at (0, \y) {$\y$};
+    \node[rl/tick, below right] at (0, 0) {$0$};
+
+    % ---------------- ReLU, for comparison ----------------
+    \draw[rl/relu] (\xmin, 0) -- (0, 0);
+
+    % ---------------- LeakyReLU curve ----------------
+    \draw[rl/curve] (\xmin, {\slope*\xmin}) -- (0, 0) -- (\ymax, \ymax);
+
+    % ---------------- Regions ----------------
+    \node[rl/note, anchor=south east] at (-1.1, 2.3)
+        {$x < 0 \;\rightarrow\; \alpha x$\\[1pt]{\scriptsize gradient $\alpha$, never $0$}};
+    \node[rl/note, anchor=north west] at (3.0, 2.7)
+        {$x \ge 0 \;\rightarrow\; x$\\[1pt]{\scriptsize gradient $1$}};
+
+    % ---------------- Slope note ----------------
+    \draw[icai/aux] (-3.4, -2.9) node[icai/small, anchor=north]
+        {$\alpha$ = negative\_slope, drawn as $0.2$\\(PyTorch default: $0.01$)}
+        -- (-3.6, {\slope*-3.6 - 0.25});
+    \node[icai/small, anchor=east] at (\xmin-0.5, 0) {ReLU};
+
+    % ---------------- White background (2pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-2pt,-2pt)}]current bounding box.south west)
+            rectangle ([shift={(2pt,2pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

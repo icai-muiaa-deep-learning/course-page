@@ -1,0 +1,52 @@
+% !TeX TS-program = xelatex
+% Figure: the training process as a black box, as described in chapter 1
+% ("Training"). Training takes the dataset and the untrained model (random
+% parameters) and returns the trained model (parameters that solve the task).
+% Loss, gradients and updates are not shown yet; see training.tex for the
+% detailed training step.
+% Documentation figure: white background with a 20pt margin.
+% Build: make figures (in chapter1/), or latexmk training_simple.tex (in latex/).
+% Output: images/training_simple.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    ts/in/.style={minimum width=3.6cm, minimum height=1.3cm},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+\begin{tikzpicture}
+    \def\xIn{0} \def\xT{5.4} \def\xOut{10.8}
+
+    % ---------------- Inputs ----------------
+    \node[icai/dark, ts/in] (data) at (\xIn, 1.1)
+        {\textbf{Dataset}\\pairs $(\mathbf{x}, y)$};
+    \node[icai/box, ts/in] (untrained) at (\xIn, -1.1)
+        {\textbf{Untrained model}\\$f_\theta$, random $\theta$};
+
+    % ---------------- Training ----------------
+    \node[icai/highlight, minimum width=3.0cm, minimum height=3.5cm, font=\normalsize]
+        (train) at (\xT, 0) {\textbf{Training}};
+
+    % ---------------- Output ----------------
+    \node[icai/box, ts/in] (trained) at (\xOut, 0)
+        {\textbf{Trained model}\\$f_\theta$, learned $\theta$};
+
+    % ---------------- Flow ----------------
+    \draw[icai/flow] (data.east) -- (data.east -| train.west);
+    \draw[icai/flow] (untrained.east) -- (untrained.east -| train.west);
+    \draw[icai/flow] (train) -- (trained);
+
+    \node[icai/small, below=2mm of trained] {predicts the correct\\outputs for the task};
+
+    % ---------------- White background (20pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-20pt,-20pt)}]current bounding box.south west)
+            rectangle ([shift={(20pt,20pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

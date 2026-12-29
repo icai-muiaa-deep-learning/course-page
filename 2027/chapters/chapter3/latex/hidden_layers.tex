@@ -1,0 +1,82 @@
+% !TeX TS-program = xelatex
+% Figure: an MLP with one hidden layer (4 inputs, 5 hidden units, 3 outputs).
+% Both layers are fully connected: every input feeds every hidden unit, and
+% every hidden unit feeds every output. The hidden layer applies a non-linear
+% activation; the output layer is a linear predictor on top of it.
+% Build: make figures (in chapter2/), or latexmk hidden_layers.tex (in latex/).
+% Output: images/hidden_layers.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+\usepackage{amssymb} % \mathbb
+
+\tikzset{
+    mlp/input/.style={icai/neighbor, fill=ICAIGoldLight, minimum size=1.05cm},
+    mlp/hidden/.style={icai/neighbor, fill=ICAIGold, minimum size=1.05cm},
+    mlp/output/.style={icai/target, minimum size=1.05cm, font=\small\bfseries},
+    mlp/edge/.style={line width=0.6pt, ICAIGray3},
+    mlp/layer/.style={font=\small\bfseries, text=ICAIBlack, align=center},
+    mlp/eq/.style={icai/box, minimum height=1.0cm},
+}
+
+\begin{document}
+% White background (instead of transparent) on its own layer, below the
+% panels and edges that use the "background" layer.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+\begin{tikzpicture}
+    \def\xI{0} \def\xH{5.0} \def\xO{10.0}
+    \def\dy{1.45}
+
+    % ---------------- Layer panels ----------------
+    \begin{scope}[on background layer]
+        \foreach \x in {\xI, \xH, \xO}
+            \filldraw[icai/panel] (\x-1.15, -3.95) rectangle (\x+1.15, 3.95);
+    \end{scope}
+    \node[mlp/layer] at (\xI, 4.45) {Input layer};
+    \node[mlp/layer] at (\xH, 4.45) {Hidden layer};
+    \node[mlp/layer] at (\xO, 4.45) {Output layer};
+
+    % ---------------- Neurons ----------------
+    \foreach \i in {1,...,4}
+        \node[mlp/input]  (x\i) at (\xI, {(2.5-\i)*\dy}) {$x_\i$};
+    \foreach \i in {1,...,5}
+        \node[mlp/hidden] (h\i) at (\xH, {(3-\i)*\dy}) {$h_\i$};
+    \foreach \i in {1,...,3}
+        \node[mlp/output] (o\i) at (\xO, {(2-\i)*\dy}) {$o_\i$};
+
+    % ---------------- Fully connected edges ----------------
+    \begin{scope}[on background layer]
+        \foreach \i in {1,...,4}
+            \foreach \j in {1,...,5}
+                \draw[mlp/edge] (x\i) -- (h\j);
+        \foreach \j in {1,...,5}
+            \foreach \k in {1,...,3}
+                \draw[mlp/edge] (h\j) -- (o\k);
+    \end{scope}
+
+    % ---------------- Weights between layers ----------------
+    \node[icai/score, font=\small\bfseries] at ({(\xI+\xH)/2}, 3.55)
+        {$\mathbf{W}^{(1)} \in \mathbb{R}^{5\times4}$};
+    \node[icai/score, font=\small\bfseries] at ({(\xH+\xO)/2}, 3.55)
+        {$\mathbf{W}^{(2)} \in \mathbb{R}^{3\times5}$};
+
+    % ---------------- Layer computations ----------------
+    \node[icai/small, anchor=north] at (\xI, -4.2) {4 features\\(no computation)};
+
+    \node[mlp/eq, anchor=north] (eqh) at (\xH, -4.6)
+        {$\mathbf{h} = \sigma(\mathbf{W}^{(1)}\mathbf{x} + \mathbf{b}^{(1)})$};
+    \node[mlp/eq, anchor=north] (eqo) at (\xO, -4.6)
+        {$\mathbf{o} = \mathbf{W}^{(2)}\mathbf{h} + \mathbf{b}^{(2)}$};
+    \draw[icai/aux] (\xH, -3.95) -- (eqh.north);
+    \draw[icai/aux] (\xO, -3.95) -- (eqo.north);
+
+    \node[icai/small, anchor=north] at (eqh.south) {layer 1: representation\\(non-linear $\sigma$)};
+    \node[icai/small, anchor=north] at (eqo.south) {layer 2: linear predictor};
+
+    % ---------------- White background (2pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-2pt,-2pt)}]current bounding box.south west)
+            rectangle ([shift={(2pt,2pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

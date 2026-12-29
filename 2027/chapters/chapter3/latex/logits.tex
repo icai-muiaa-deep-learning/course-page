@@ -1,0 +1,83 @@
+% !TeX TS-program = xelatex
+% Figure: from logits to probability-like scores.
+% The model outputs one raw score per example (the logit z, any real number).
+% The sigmoid squashes each logit into (0, 1), so the result can be read as a
+% probability-like score of belonging to the positive class. These scores are
+% not true (calibrated) probabilities: 0.9 does not mean right 90% of the time.
+% Values: sigma(2.3) = 0.91, sigma(-1.2) = 0.23, sigma(0.1) = 0.52,
+%         sigma(-4.0) = 0.02, sigma(5.1) = 0.99.
+% Build: make figures (in chapter3/), or latexmk logits.tex (in latex/).
+% Output: images/logits.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    lg/cell/.style={rectangle, draw=ICAIGray3, line width=0.6pt, inner sep=0pt,
+        minimum width=1.3cm, minimum height=0.62cm, font=\small\bfseries,
+        text=ICAIBlack},
+    lg/logit/.style={lg/cell, fill=white},
+    lg/track/.style={fill=ICAIGray4, draw=none, rounded corners=1pt},
+    lg/bar/.style={fill=ICAIGold, draw=none, rounded corners=1pt},
+    lg/head/.style={font=\small\bfseries, text=ICAIBlack, align=center},
+    lg/sub/.style={icai/small},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+\begin{tikzpicture}
+    \def\xIn{0} \def\xM{2.7} \def\xZ{6.1} \def\xS{8.9} \def\xP{11.6}
+    \def\xBar{12.55} \def\barlen{1.8}
+    \def\dy{0.62}
+
+    % ---------------- Column panels ----------------
+    \begin{scope}[on background layer]
+        \filldraw[icai/panel] (\xZ-1.05, -1.95) rectangle (\xZ+1.05, 1.95);
+        \filldraw[icai/panel] (\xP-1.05, -1.95) rectangle (\xBar+\barlen+0.35, 1.95);
+    \end{scope}
+    \node[lg/head] at (\xZ, 2.75) {Logits $z$};
+    \node[lg/sub]  at (\xZ, 2.25) {any real number};
+    \node[lg/head] at ({(\xP-1.05+\xBar+\barlen+0.35)/2}, 2.75) {Probability-like scores $p$};
+    \node[lg/sub]  at ({(\xP-1.05+\xBar+\barlen+0.35)/2}, 2.25) {in $(0, 1)$, but not true probabilities};
+
+    % ---------------- Input and model ----------------
+    \node[icai/dark, minimum width=1.5cm, minimum height=1.2cm] (in) at (\xIn, 0)
+        {\textbf{Input}\\$\mathbf{x}$};
+    \node[icai/box, minimum width=1.9cm, minimum height=1.5cm] (model) at (\xM, 0)
+        {\textbf{Model}\\layers};
+    \node[icai/highlight, minimum width=1.6cm, minimum height=1.2cm] (sig) at (\xS, 0)
+        {\textbf{Sigmoid}\\$\sigma(z)$};
+
+    % ---------------- Logits and probabilities, one row per example ----------------
+    \foreach \z/\p [count=\i] in {2.3/0.91, -1.2/0.23, 0.1/0.52, -4.0/0.02, 5.1/0.99} {
+        \pgfmathsetmacro{\y}{(3-\i)*\dy}
+        \pgfmathsetmacro{\pct}{int(15 + 85*\p)}
+        \node[lg/logit] (z\i) at (\xZ, \y) {$\z$};
+        \node[lg/cell, fill=ICAIGold!\pct!white] (p\i) at (\xP, \y) {$\p$};
+        \fill[lg/track] (\xBar, \y-0.11) rectangle ++(\barlen, 0.22);
+        \fill[lg/bar]   (\xBar, \y-0.11) rectangle ++({\barlen*\p}, 0.22);
+    }
+    \node[icai/small, anchor=south] at (\xBar, 1.5) {$0$};
+    \node[icai/small, anchor=south] at (\xBar+\barlen, 1.5) {$1$};
+
+    % ---------------- Flow ----------------
+    \draw[icai/flow] (in) -- (model);
+    \draw[icai/flow] (model) -- (\xZ-1.05, 0);
+    \draw[icai/flow] (\xZ+1.05, 0) -- (sig);
+    \draw[icai/flow] (sig) -- (\xP-1.05, 0);
+
+    % ---------------- Notes ----------------
+    \node[lg/sub, anchor=north] at (\xZ, -2.1) {raw output of\\the last layer};
+    \node[lg/sub, anchor=north] at ({(\xP-1.05+\xBar+\barlen+0.35)/2}, -2.1)
+        {score for class 1,\\not a calibrated probability\\[2pt]$z > 0 \Rightarrow p > 0.5$};
+    \node[lg/sub, anchor=north] at (\xS, -0.75) {applied to\\each logit};
+
+    % ---------------- White background (2pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-2pt,-2pt)}]current bounding box.south west)
+            rectangle ([shift={(2pt,2pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

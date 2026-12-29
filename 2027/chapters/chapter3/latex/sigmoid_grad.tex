@@ -1,0 +1,94 @@
+% !TeX TS-program = xelatex
+% Figure: the sigmoid, its gradient and the saturation zones.
+% sigma(x) = 1 / (1 + e^{-x}) and sigma'(x) = sigma(x) (1 - sigma(x)), drawn
+% on the same axis. The gradient peaks at 0.25 for x = 0, where the sigmoid is
+% steepest. For |x| > 4 the sigmoid is almost flat (close to 0 or 1), so its
+% gradient is below 0.02 and almost no gradient flows back (saturation).
+% Same style as sigmoid.tex (wider x unit so the zone labels fit).
+% Build: make figures (in chapter3/), or latexmk sigmoid_grad.tex (in latex/).
+% Output: images/sigmoid_grad.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    rl/grid/.style={ICAIGray3, line width=0.5pt},
+    rl/axis/.style={-{Stealth[length=2mm]}, line width=0.8pt, ICAIGray},
+    rl/tick/.style={font=\scriptsize, text=ICAIGray, inner sep=2pt},
+    rl/func/.style={line width=1.6pt, ICAIDark, line cap=round},
+    rl/grad/.style={line width=2pt, ICAIGold, line cap=round},
+    rl/asym/.style={line width=0.8pt, ICAIGray2, dashed},
+    rl/sat/.style={fill=ICAIGray4, draw=none},
+    rl/satlabel/.style={font=\scriptsize, text=ICAIGray, align=center},
+    rl/label/.style={font=\small\bfseries, inner sep=2pt},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+\begin{tikzpicture}[x=0.8cm, y=4.0cm]
+    \def\xmin{-6} \def\xmax{6} \def\ymin{-0.08} \def\ymax{1.12}
+
+    % ---------------- Saturation zones (|x| > 4) and grid ----------------
+    \begin{scope}[on background layer]
+        \fill[rl/sat] (\xmin, \ymin) rectangle (-4, \ymax);
+        \fill[rl/sat] (4, \ymin) rectangle (\xmax, \ymax);
+        \foreach \x in {-6,-4,...,6}
+            \draw[rl/grid] (\x, \ymin) -- (\x, \ymax);
+        \foreach \y in {0, 0.25, 0.5, 0.75, 1}
+            \draw[rl/grid] (\xmin, \y) -- (\xmax, \y);
+    \end{scope}
+
+    % ---------------- Axes ----------------
+    \draw[rl/axis] (\xmin-0.4, 0) -- (\xmax+0.6, 0)
+        node[right, font=\small, text=ICAIBlack] {$x$};
+    \draw[rl/axis] (0, \ymin-0.03) -- (0, \ymax+0.06);
+
+    % y ticks sit at the left edge of the plot, clear of both curves
+    \foreach \x in {-6,-4,-2,2,4,6}
+        \node[rl/tick, below] at (\x, 0) {$\x$};
+    \node[rl/tick, below left] at (0, 0) {$0$};
+    \foreach \y in {0.25, 0.5, 0.75, 1}
+        \node[rl/tick, left] at (\xmin-0.1, \y) {$\y$};
+
+    % ---------------- Gradient maximum ----------------
+    \draw[rl/asym] (\xmin, 0.25) -- (\xmax, 0.25);
+
+    % ---------------- Curves ----------------
+    \draw[rl/func] plot[domain=\xmin:\xmax, samples=100, smooth]
+        (\x, {1/(1+exp(-\x))});
+    % gradient written with |x| (same function, it is symmetric) to stay
+    % inside TikZ's number range: (1 + e^{-x})^2 overflows for x = -6
+    \draw[rl/grad] plot[domain=\xmin:\xmax, samples=100, smooth]
+        (\x, {exp(-abs(\x))/((1+exp(-abs(\x)))^2)});
+
+    % direct labels instead of a legend
+    \node[rl/label, text=ICAIDark, anchor=north west] at (2.6, 0.92)
+        {$\sigma(x)$};
+    \node[rl/label, text=ICAIBlack, fill=ICAIGoldLight, draw=ICAIGold,
+          rounded corners=2pt, line width=0.6pt, anchor=west]
+        at (2.3, 0.17) {$\partial\sigma / \partial x$};
+    \draw[ICAIGold, line width=0.8pt] (2.3, 0.17) -- (1.65, 0.135);
+
+    \fill[ICAIGold] (0, 0.25) circle (3.2pt);
+    \node[icai/score, anchor=south west, xshift=3pt, yshift=3pt] at (0, 0.25)
+        {max $0.25$ at $x = 0$};
+
+    % ---------------- Saturation labels ----------------
+    \node[rl/satlabel] at (-5, 0.55)
+        {\textbf{saturated}\\[2pt]$\sigma$ flat\\gradient\\$< 0.02$};
+    \node[rl/satlabel] at (5, 0.55)
+        {\textbf{saturated}\\[2pt]$\sigma$ flat\\gradient\\$< 0.02$};
+
+    % ---------------- Takeaway ----------------
+    \node[icai/small, anchor=north] at (0, \ymin-0.09)
+        {where $\sigma$ is flat its gradient is almost $0$:\\little gradient flows back, so the weights barely change};
+
+    % ---------------- White background (2pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-2pt,-2pt)}]current bounding box.south west)
+            rectangle ([shift={(2pt,2pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,82 @@
+% !TeX TS-program = xelatex
+% Figure: the PReLU function.
+% PReLU(x) = x for x >= 0 and a * x otherwise, where the slope a is a
+% learnable parameter. Several possible slopes are drawn; a = 0.25 (PyTorch's
+% initial value) is highlighted, and training moves a up or down.
+% Same axes and style as relu.tex and leaky_relu.tex.
+% Build: make figures (in chapter3/), or latexmk prelu.tex (in latex/).
+% Output: images/prelu.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    rl/grid/.style={ICAIGray4, line width=0.5pt},
+    rl/axis/.style={-{Stealth[length=2mm]}, line width=0.8pt, ICAIGray},
+    rl/tick/.style={font=\scriptsize, text=ICAIGray, inner sep=2pt},
+    rl/curve/.style={line width=2pt, ICAIGold, line cap=round},
+    rl/alt/.style={line width=1.3pt, ICAIGold!45!white, line cap=round},
+    rl/slope/.style={font=\scriptsize\bfseries, text=ICAIBlack, anchor=east,
+        inner sep=2pt},
+    rl/note/.style={icai/box, font=\small, inner sep=4pt},
+}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+\begin{tikzpicture}[x=0.6cm, y=0.6cm]
+    \def\xmin{-6} \def\xmax{6} \def\ymin{-4} \def\ymax{6}
+
+    % ---------------- Grid and axes ----------------
+    \begin{scope}[on background layer]
+        \foreach \x in {-6,-4,...,6}
+            \draw[rl/grid] (\x, \ymin) -- (\x, \ymax);
+        \foreach \y in {-4,-2,...,6}
+            \draw[rl/grid] (\xmin, \y) -- (\xmax, \y);
+    \end{scope}
+    \draw[rl/axis] (\xmin-0.4, 0) -- (\xmax+0.6, 0)
+        node[right, font=\small, text=ICAIBlack] {$x$};
+    \draw[rl/axis] (0, \ymin-0.4) -- (0, \ymax+0.6)
+        node[above, font=\small, text=ICAIBlack] {$\mathrm{PReLU}(x)$};
+
+    % negative x ticks go above the axis, since the curves run below it there
+    \foreach \x in {-6,-4,-2}
+        \node[rl/tick, above] at (\x, 0) {$\x$};
+    \foreach \x in {2,4,6}
+        \node[rl/tick, below] at (\x, 0) {$\x$};
+    \foreach \y in {-4,-2,2,4,6}
+        \node[rl/tick, left] at (0, \y) {$\y$};
+    \node[rl/tick, below right] at (0, 0) {$0$};
+
+    % ---------------- Possible slopes for x < 0 ----------------
+    \foreach \a in {0.1, 0.5}
+        \draw[rl/alt] (\xmin, {\a*\xmin}) -- (0, 0);
+    \draw[rl/curve] (\xmin, {0.25*\xmin}) -- (0, 0) -- (\ymax, \ymax);
+
+    \node[rl/slope] at (\xmin-0.2, {0.1*\xmin})  {$a = 0.1$};
+    \node[rl/slope] at (\xmin-0.2, {0.25*\xmin}) {$a = 0.25$};
+    \node[rl/slope] at (\xmin-0.2, {0.5*\xmin})  {$a = 0.5$};
+
+    % training moves the slope
+    \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, line width=1pt, ICAIGray2]
+        (-4.8, -0.25) -- (-4.8, -2.65);
+    \node[icai/small, anchor=north west, align=left] at (-4.6, -2.75) {training\\adjusts $a$};
+
+    % ---------------- Regions ----------------
+    \node[rl/note, anchor=south east] at (-1.1, 2.3)
+        {$x < 0 \;\rightarrow\; a x$\\[1pt]{\scriptsize $a$ is a learned parameter}};
+    \node[rl/note, anchor=north west] at (3.0, 2.7)
+        {$x \ge 0 \;\rightarrow\; x$\\[1pt]{\scriptsize gradient $1$}};
+
+    % ---------------- Initial value ----------------
+    \node[icai/small, anchor=north west, align=left] at (0.6, -1.4)
+        {PyTorch starts at $a = 0.25$\\(one $a$ shared by all\\channels by default)};
+
+    % ---------------- White background (2pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-2pt,-2pt)}]current bounding box.south west)
+            rectangle ([shift={(2pt,2pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

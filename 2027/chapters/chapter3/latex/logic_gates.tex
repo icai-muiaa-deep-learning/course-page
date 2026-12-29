@@ -1,0 +1,125 @@
+% !TeX TS-program = xelatex
+% Figure: AND, OR and XOR in the input plane (x1, x2).
+% A perceptron with a step activation outputs 1 when w1 x1 + w2 x2 + w0 >= 0,
+% so its decision boundary is a single line.
+%   (a) AND: w1 = w2 = 1, w0 = -1.5  ->  x1 + x2 - 1.5 >= 0
+%   (b) OR:  w1 = w2 = 1, w0 = -0.5  ->  x1 + x2 - 0.5 >= 0
+%   (c) XOR: no single line works; the band between the OR and AND lines does.
+% Gold points: y = 1. White points: y = 0. Gold shading: predicted y = 1.
+% Build: make figures (in chapter3/), or latexmk logic_gates.tex (in latex/).
+% Output: images/logic_gates.svg
+\documentclass[11pt, border=0pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    lg/one/.style={circle, draw=ICAIDark, fill=ICAIGold, line width=0.8pt,
+        minimum size=0.42cm, inner sep=0pt},
+    lg/zero/.style={circle, draw=ICAIGray, fill=white, line width=0.8pt,
+        minimum size=0.42cm, inner sep=0pt},
+    lg/axis/.style={-{Stealth[length=2mm]}, line width=0.8pt, ICAIGray},
+    lg/region/.style={fill=ICAIGold!30!white, draw=none},
+    lg/line/.style={line width=1.4pt, ICAIDark},
+    lg/tick/.style={icai/small},
+}
+
+% Axes, ticks and axis labels of one plot (data units).
+\newcommand{\gateaxes}{
+    \draw[lg/axis] (-0.35, -0.35) -- (1.5, -0.35) node[icai/small, right] {$x_1$};
+    \draw[lg/axis] (-0.35, -0.35) -- (-0.35, 1.45) node[icai/small, right] {$x_2$};
+    \foreach \v in {0, 1} {
+        \draw[ICAIGray, line width=0.6pt] (\v, -0.35) -- ++(0, -0.06)
+            node[lg/tick, below] {$\v$};
+        \draw[ICAIGray, line width=0.6pt] (-0.35, \v) -- ++(-0.06, 0)
+            node[lg/tick, left] {$\v$};
+    }
+}
+% #1-#4: style of the points (0,0), (0,1), (1,0), (1,1).
+\newcommand{\gatepoints}[4]{
+    \node[#1] at (0, 0) {};
+    \node[#2] at (0, 1) {};
+    \node[#3] at (1, 0) {};
+    \node[#4] at (1, 1) {};
+}
+% #1: x of the panel, #2: title.
+\newcommand{\gatepanel}[2]{
+    \filldraw[icai/panel] (#1-1.85, -3.1) rectangle (#1+3.9, 4.15);
+    \node[icai/paneltitle] at (#1-1.85, 4.15) {#2};
+}
+\newcommand{\clipplot}{\clip (-0.35, -0.35) rectangle (1.45, 1.45);}
+
+% White background on its own layer, below everything else.
+\pgfdeclarelayer{canvas}
+\pgfsetlayers{canvas,background,main}
+
+\begin{document}
+\begin{tikzpicture}
+    \def\pA{0} \def\pB{6.3} \def\pC{12.6}
+    \def\s{2.2cm}
+
+    % ---------------- Panels ----------------
+    \begin{scope}[on background layer]
+        \gatepanel{\pA}{(a) AND}
+        \gatepanel{\pB}{(b) OR}
+        \gatepanel{\pC}{(c) XOR}
+    \end{scope}
+
+    % ---------------- (a) AND ----------------
+    \begin{scope}[shift={(\pA cm, 0cm)}, x=\s, y=\s]
+        \begin{scope}
+            \clipplot
+            \fill[lg/region] (0.05, 1.45) -- (1.45, 1.45) -- (1.45, 0.05) -- cycle;
+            \draw[lg/line] (0.05, 1.45) -- (1.45, 0.05);
+        \end{scope}
+        \gateaxes
+        \gatepoints{lg/zero}{lg/zero}{lg/zero}{lg/one}
+        \node[icai/box, anchor=north] at (0.55, -0.72) {$x_1 + x_2 - 1.5 \geq 0$};
+    \end{scope}
+
+    % ---------------- (b) OR ----------------
+    \begin{scope}[shift={(\pB cm, 0cm)}, x=\s, y=\s]
+        \begin{scope}
+            \clipplot
+            \fill[lg/region] (-0.35, 0.85) -- (-0.35, 1.45) -- (1.45, 1.45)
+                -- (1.45, -0.35) -- (0.85, -0.35) -- cycle;
+            \draw[lg/line] (-0.35, 0.85) -- (0.85, -0.35);
+        \end{scope}
+        \gateaxes
+        \gatepoints{lg/zero}{lg/one}{lg/one}{lg/one}
+        \node[icai/box, anchor=north] at (0.55, -0.72) {$x_1 + x_2 - 0.5 \geq 0$};
+    \end{scope}
+
+    % ---------------- (c) XOR ----------------
+    \begin{scope}[shift={(\pC cm, 0cm)}, x=\s, y=\s]
+        \begin{scope}
+            \clipplot
+            \fill[lg/region] (-0.35, 0.85) -- (-0.35, 1.45) -- (0.05, 1.45)
+                -- (1.45, 0.05) -- (1.45, -0.35) -- (0.85, -0.35) -- cycle;
+            \draw[lg/line, dashed] (-0.35, 0.85) -- (0.85, -0.35);
+            \draw[lg/line, dashed] (0.05, 1.45) -- (1.45, 0.05);
+        \end{scope}
+        \gateaxes
+        \gatepoints{lg/zero}{lg/one}{lg/one}{lg/zero}
+        \node[icai/box, anchor=north] at (0.55, -0.72)
+            {no single line works:\\needs OR and not AND};
+    \end{scope}
+
+    % ---------------- Legend ----------------
+    \begin{scope}[shift={(0cm, -3.7cm)}]
+        \def\lx{1.6}
+        \node[lg/one]  at (\lx, 0) {};
+        \node[icai/small, anchor=west] at (\lx+0.3, 0) {$y = 1$};
+        \node[lg/zero] at (\lx+2.0, 0) {};
+        \node[icai/small, anchor=west] at (\lx+2.3, 0) {$y = 0$};
+        \fill[lg/region] (\lx+3.9, -0.2) rectangle ++(0.5, 0.4);
+        \node[icai/small, anchor=west] at (\lx+4.5, 0) {predicted $y = 1$};
+        \draw[lg/line] (\lx+8.1, 0) -- ++(0.6, 0);
+        \node[icai/small, anchor=west] at (\lx+8.8, 0) {decision boundary};
+    \end{scope}
+
+    % ---------------- White background (20pt margin) ----------------
+    \begin{pgfonlayer}{canvas}
+        \fill[white] ([shift={(-20pt,-20pt)}]current bounding box.south west)
+            rectangle ([shift={(20pt,20pt)}]current bounding box.north east);
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

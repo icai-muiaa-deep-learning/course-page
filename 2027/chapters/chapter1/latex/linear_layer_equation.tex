@@ -1,0 +1,79 @@
+% !TeX TS-program = xelatex
+% Figure: the linear layer equation z = x W^T + b written out with matrices.
+% Row-vector convention, as in torch.nn.Linear (y = x A^T + b, weight of shape
+% (out_features, in_features)), so a batch only adds rows: Z = X W^T + b.
+% Column i of W^T is the weight vector w_i. The terms that give the first
+% output, z_1 = x w_1 + b_1, are highlighted in gold, as in images/linear_layer.svg.
+% Replaces images/linear_layer_equation.png.
+% Build: make figures (in the root), or latexmk linear_layer_equation.tex (in latex/).
+% Output: images/linear_layer_equation.svg
+\documentclass[11pt, border=2pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+\usepackage{amssymb} % \mathbb
+\usetikzlibrary{matrix, decorations.pathreplacing}
+
+% vertical bar above and below a column vector of W^T
+\newcommand{\colbar}{\rule{0.6pt}{0.55cm}}
+
+\tikzset{
+    eq/vec/.style={matrix of math nodes, column sep=0pt,
+        left delimiter={[}, right delimiter={]},
+        nodes={minimum height=0.95cm, minimum width=0.95cm, inner sep=2pt,
+            anchor=center, text=ICAIBlack}},
+    eq/mat/.style={eq/vec, nodes={minimum height=0.8cm, minimum width=1.05cm}},
+    eq/op/.style={font=\Large, text=ICAIBlack},
+    eq/brace/.style={decorate, decoration={brace, mirror, amplitude=6pt},
+        line width=1pt, ICAIGray},
+    eq/dim/.style={below=9pt, text=ICAIBlack, text height=2.2ex, text depth=0.5ex},
+    eq/title/.style={font=\small\bfseries, text=ICAIBlack,
+        text height=1.6ex, text depth=0.4ex},
+    eq/hl/.style={fill=ICAIGold, rounded corners=3pt},
+}
+
+\begin{document}
+\begin{tikzpicture}
+    % ---------------- Matrices ----------------
+    \matrix[eq/vec] (Z) at (0, 0) {
+        z_1 & z_2 & \cdots & z_m \\
+    };
+    \node[eq/op, right=0.4cm of Z] (eq) {$=$};
+    \matrix[eq/vec, right=0.4cm of eq] (X) {
+        x_1 & x_2 & \cdots & x_d \\
+    };
+    \matrix[eq/mat, right=0.7cm of X] (W) {
+        \colbar         & \colbar         &        & \colbar \\
+        w_1       & w_2       & \cdots & w_m \\
+        \colbar         & \colbar         &        & \colbar \\
+    };
+    \node[eq/op, right=0.4cm of W] (plus) {$+$};
+    \matrix[eq/vec, right=0.4cm of plus] (B) {
+        b_1 & b_2 & \cdots & b_m \\
+    };
+
+    % ---------------- Highlight: the terms of z_1 ----------------
+    \begin{scope}[on background layer]
+        \fill[eq/hl] (Z-1-1.north west) rectangle (Z-1-1.south east);
+        \fill[eq/hl] (W-1-1.north west) rectangle (W-3-1.south east);
+        \fill[eq/hl] (B-1-1.north west) rectangle (B-1-1.south east);
+        \fill[ICAIGoldLight, rounded corners=3pt]
+            (X-1-1.north west) rectangle (X-1-4.south east);
+    \end{scope}
+
+    % ---------------- Titles (aligned above the tallest matrix) ----------------
+    \foreach \m/\t in {Z/output, X/input, W/weights, B/bias}
+        \node[eq/title, anchor=south] at ([yshift=0.25cm]\m.north |- W.north) {\t};
+
+    % ---------------- Dimensions ----------------
+    \foreach \m/\d in {Z/{z \in \mathbb{R}^{1 \times m}},
+                       X/{x \in \mathbb{R}^{1 \times d}},
+                       W/{W^{\top} \in \mathbb{R}^{d \times m}},
+                       B/{b \in \mathbb{R}^{1 \times m}}}
+        \draw[eq/brace] ([yshift=-4pt]\m.south west) -- ([yshift=-4pt]\m.south east)
+            node[eq/dim, midway] {$\d$};
+
+    % ---------------- Note ----------------
+    \node[icai/box, anchor=north] at ($(Z.west |- W.south)!0.5!(B.east |- W.south) + (0, -1.5)$)
+        {$z = x\, W^{\top} + b$, \enspace $W \in \mathbb{R}^{m \times d}$\\[3pt]
+         first output (gold): $z_1 = x\, w_1 + b_1$};
+\end{tikzpicture}
+\end{document}

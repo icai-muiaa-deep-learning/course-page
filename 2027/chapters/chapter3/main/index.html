@@ -12,34 +12,34 @@
         <meta name="author" content="Oscar Llorente Gonzalez">
       
       
-        <link rel="canonical" href="https://icai-muiaa-deep-learning.github.io/course-page/2027/chapters/chapter2/">
+        <link rel="canonical" href="https://icai-muiaa-deep-learning.github.io/course-page/2027/chapters/chapter3/main/">
       
       
-        <link rel="prev" href="../../markdown/">
+        <link rel="prev" href="../../chapter1/main/">
       
       
       
         
       
       
-      <link rel="icon" href="../../assets/images/leon_icai.png">
+      <link rel="icon" href="../../../assets/images/leon_icai.png">
       <meta name="generator" content="zensical-0.0.46">
     
     
       
-        <title>Chapter 2: Foundations of Neural Networks - Documentation</title>
+        <title>Chapter 3: Multi Layer Perceptrons - ICAI MUIAA Deep Learning</title>
       
     
     
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.19d3147f.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.19d3147f.min.css">
       
         
           
         
-        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.dfe2e883.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.dfe2e883.min.css">
       
       
 
@@ -58,9 +58,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -85,7 +85,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#chapter-2-foundations-of-neural-networks" class="md-skip">
+        <a href="#chapter-3-multi-layer-perceptrons" class="md-skip">
           Skip to content
         </a>
       
@@ -105,9 +105,9 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Documentation" class="md-header__button md-logo" aria-label="Documentation" data-md-component="logo">
+    <a href="../../.." title="ICAI MUIAA Deep Learning" class="md-header__button md-logo" aria-label="ICAI MUIAA Deep Learning" data-md-component="logo">
       
-  <img src="../../assets/images/leon_icai.png" alt="Documentation">
+  <img src="../../../assets/images/leon_icai.png" alt="ICAI MUIAA Deep Learning">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
@@ -118,13 +118,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Documentation
+            ICAI MUIAA Deep Learning
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Chapter 2: Foundations of Neural Networks
+              Chapter 3: Multi Layer Perceptrons
             
           </span>
         </div>
@@ -147,7 +147,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>
@@ -202,7 +202,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
+      <a href="../../.." class="md-tabs__link">
         
   
   Welcome
@@ -233,7 +233,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../chapter0/" class="md-tabs__link">
+        <a href="../../chapter0/main/" class="md-tabs__link">
           
   
   Notes
@@ -272,12 +272,12 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Documentation" class="md-nav__button md-logo" aria-label="Documentation" data-md-component="logo">
+    <a href="../../.." title="ICAI MUIAA Deep Learning" class="md-nav__button md-logo" aria-label="ICAI MUIAA Deep Learning" data-md-component="logo">
       
-  <img src="../../assets/images/leon_icai.png" alt="Documentation">
+  <img src="../../../assets/images/leon_icai.png" alt="ICAI MUIAA Deep Learning">
 
     </a>
-    Documentation
+    ICAI MUIAA Deep Learning
   </label>
   
     <div class="md-nav__source">
@@ -301,7 +301,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../.." class="md-nav__link">
+      <a href="../../.." class="md-nav__link">
         
   
   
@@ -392,7 +392,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../chapter0/" class="md-nav__link">
+      <a href="../../chapter0/main/" class="md-nav__link">
         
   
   
@@ -421,7 +421,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../markdown/" class="md-nav__link">
+      <a href="../../chapter1/main/" class="md-nav__link">
         
   
   
@@ -468,7 +468,7 @@
   <span class="md-ellipsis">
     
   
-  Chapter 2
+  Chapter 3
 
     
   </span>
@@ -487,7 +487,7 @@
   <span class="md-ellipsis">
     
   
-  Chapter 2
+  Chapter 3
 
     
   </span>
@@ -513,13 +513,52 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#adding-hidden-layers" class="md-nav__link">
+  <a href="#linear-layers" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Adding Hidden Layers
+        Linear Layers
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Linear Layers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#perceptron" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Perceptron
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#and-or-and-xor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AND, OR and XOR
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stacking-linear-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stacking Linear Layers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -536,6 +575,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#sigmoid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sigmoid
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#softmax" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Softmax
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#relu" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -544,7 +605,8 @@
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="ReLU">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#dead-relus" class="md-nav__link">
@@ -554,6 +616,11 @@
       </span>
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -581,6 +648,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-hidden-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adding Hidden Layers
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -641,13 +719,52 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#adding-hidden-layers" class="md-nav__link">
+  <a href="#linear-layers" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Adding Hidden Layers
+        Linear Layers
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Linear Layers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#perceptron" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Perceptron
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#and-or-and-xor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AND, OR and XOR
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stacking-linear-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stacking Linear Layers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -664,6 +781,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#sigmoid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sigmoid
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#softmax" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Softmax
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#relu" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -672,7 +811,8 @@
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="ReLU">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#dead-relus" class="md-nav__link">
@@ -682,6 +822,11 @@
       </span>
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -712,6 +857,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#adding-hidden-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adding Hidden Layers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -737,7 +893,7 @@
   
   
     <li class="md-path__item">
-      <a href="../.." class="md-path__link">
+      <a href="../../.." class="md-path__link">
         
   
   <span class="md-ellipsis">
@@ -767,7 +923,7 @@
     
     
       <li class="md-path__item">
-        <a href="../chapter0/" class="md-path__link">
+        <a href="../../chapter0/main/" class="md-path__link">
           
   
   <span class="md-ellipsis">
@@ -791,31 +947,167 @@
   
 
 
-<h1 id="chapter-2-foundations-of-neural-networks">Chapter 2: Foundations of Neural Networks<a class="headerlink" href="#chapter-2-foundations-of-neural-networks" title="Permanent link">&para;</a></h1>
-<p>This chapter explains the foundations of neural networks. It will combine theory with practical examples using PyTorch, so you can learn to implement the concepts that we will study during the course.</p>
-<h2 id="adding-hidden-layers">Adding Hidden Layers<a class="headerlink" href="#adding-hidden-layers" title="Permanent link">&para;</a></h2>
-<p>We can overcome the limitations of linear models by incorporating one or more hidden layers. The easiest way to do this is to stack many fully connected layers on top of one another. Each layer feeds into the layer above it, until we generate outputs. We can think of the first layers as our representation and the final layer as our linear predictor. This architecture is commonly called a multilayer perceptron, often abbreviated as MLP, as it can be visualized in this <a href="#fig-hidden_layers">Figure</a>.</p>
-<p><img alt="Hidden Layers" id="fig-hidden_layers" src="../../assets/images/hidden_layers.png" /></p>
-<p>This MLP has four inputs, three outputs, and its hidden layer contains five hidden units. Since the input layer does not involve any calculations, producing outputs with this network requires implementing the computations for both the hidden and output layers; thus, the number of layers in this MLP is two. Note that both layers are fully connected. Every input influences every neuron in the hidden layer, and each of these in turn influences every neuron in the output layer.</p>
+<h1 id="chapter-3-multi-layer-perceptrons">Chapter 3: Multi Layer Perceptrons<a class="headerlink" href="#chapter-3-multi-layer-perceptrons" title="Permanent link">&para;</a></h1>
+<p>This Chapter explores in detail certain concepts that we briefly mentioned in <a href="../../chapter1/main/">Chapter 1</a>. Specifically, here you will learn about the simplest networks in Deep Learning: Multi Layer Perceptrons. We will explore Linear and Non-Linear Layers, Initialization, Loss Functions and Basic Optimization.</p>
+<p>From this Chapter on, we will illustrate the theoretical concepts with code snippets so you can see how they are implemented. Basically, we will put into practice what you have learned in <a href="../../chapter2/main/">Chapter 2</a>.</p>
+<h2 id="linear-layers">Linear Layers<a class="headerlink" href="#linear-layers" title="Permanent link">&para;</a></h2>
+<p>These layers are the simplest ones that we use in Deep Learning. They apply a Linear (Affine) transformation. Basically, we are using a set of weights and biases to transform the inputs into some outputs. </p>
+<h3 id="perceptron">Perceptron<a class="headerlink" href="#perceptron" title="Permanent link">&para;</a></h3>
+<p>Now that we have explored how Linear Layers work, we are about to show their limitations. In order to that, we must introduce one of the first Deep Learning models, the Perceptron.</p>
+<p>The revolution of Deep Learning started only a few years ago (the first Deep Learning model to win the ImageNet competition did so in 2012), but some of these algorithms were invented more than 50 years ago. Here we start by explaining them, to understand their limitations.</p>
+<p>Specifically, the Perceptron was introduced by Frank Rosenblatt in 1957. This was a really simple model, composed by a Linear Layer followed by an Activation Function (basically, a Non-Linear Layer, which will be explained in detail later). It can be visualized in the following Figure:</p>
+<figure>
+  <img alt="Perceptron" class="width-80" src=".././images/perceptron.svg" />
+<br />
+<figcaption>Perceptron with two inputs and a bias input</figcaption>
+</figure>
+<p>This model can solve many problems but it also has come limitations as we will see in the following <a href="#and-or-and-xor">Section</a>.</p>
+<h3 id="and-or-and-xor">AND, OR and XOR<a class="headerlink" href="#and-or-and-xor" title="Permanent link">&para;</a></h3>
+<p>A classic way to see what a Perceptron can and cannot do is to make it compute logic gates. The inputs <span class="arithmatex">\(x_1, x_2\)</span> are either 0 or 1, and the activation is a step function that outputs 1 if <span class="arithmatex">\(z \geq 0\)</span> and 0 otherwise:</p>
+<div class="arithmatex">\[
+y = \begin{cases} 1 &amp; \text{if } w_1 x_1 + w_2 x_2 + w_0 \geq 0 \\ 0 &amp; \text{otherwise} \end{cases}
+\]</div>
+<p>The points where <span class="arithmatex">\(w_1 x_1 + w_2 x_2 + w_0 = 0\)</span> form a straight line in the <span class="arithmatex">\((x_1, x_2)\)</span> plane. This line is the decision boundary: the Perceptron outputs 1 on one side and 0 on the other. Hence, a Perceptron can only solve problems where a single straight line separates the examples with output 1 from the examples with output 0. These problems are called linearly separable.</p>
+<p>AND and OR are linearly separable, so one Perceptron is enough. With <span class="arithmatex">\(w_1 = w_2 = 1\)</span>:</p>
+<ul>
+<li><strong>AND</strong>: <span class="arithmatex">\(w_0 = -1.5\)</span>. Only <span class="arithmatex">\((1, 1)\)</span> gives <span class="arithmatex">\(z = 0.5 \geq 0\)</span>; the other three inputs give a negative <span class="arithmatex">\(z\)</span>.</li>
+<li><strong>OR</strong>: <span class="arithmatex">\(w_0 = -0.5\)</span>. Only <span class="arithmatex">\((0, 0)\)</span> gives <span class="arithmatex">\(z = -0.5 &lt; 0\)</span>; the other three inputs give <span class="arithmatex">\(z \geq 0.5\)</span>.</li>
+</ul>
+<p>XOR outputs 1 when exactly one of the inputs is 1. Its positive examples, <span class="arithmatex">\((0, 1)\)</span> and <span class="arithmatex">\((1, 0)\)</span>, sit on opposite corners of the square, so no straight line can separate them from <span class="arithmatex">\((0, 0)\)</span> and <span class="arithmatex">\((1, 1)\)</span>. We can also check it with the weights. A Perceptron that solved XOR would need:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+(0, 0) \to 0 &amp;: \quad w_0 &lt; 0 \\
+(1, 0) \to 1 &amp;: \quad w_1 + w_0 \geq 0 \\
+(0, 1) \to 1 &amp;: \quad w_2 + w_0 \geq 0 \\
+(1, 1) \to 0 &amp;: \quad w_1 + w_2 + w_0 &lt; 0
+\end{aligned}
+\]</div>
+<p>Adding the second and third conditions gives <span class="arithmatex">\(w_1 + w_2 + w_0 \geq -w_0\)</span>, and <span class="arithmatex">\(-w_0 &gt; 0\)</span> by the first condition, so <span class="arithmatex">\(w_1 + w_2 + w_0 &gt; 0\)</span>. This contradicts the last condition, so no choice of weights works. Minsky and Papert pointed out this limitation in their book <em>Perceptrons</em> (1969), and it slowed down research on neural networks for years.</p>
+<figure>
+  <img alt="AND, OR and XOR" class="full-width" src=".././images/logic_gates.svg" />
+<br />
+<figcaption>A single line separates the outputs of AND and OR, but not those of XOR</figcaption>
+</figure>
+<p>The solution is to add a layer. XOR is true when OR is true and AND is false, which is exactly the band between the two dashed lines in the Figure above. A hidden layer with two Perceptrons can compute both lines, <span class="arithmatex">\(h_1\)</span> (OR) and <span class="arithmatex">\(h_2\)</span> (AND), and an output Perceptron can then combine them:</p>
+<div class="arithmatex">\[
+h_1 = \mathrm{step}(x_1 + x_2 - 0.5), \qquad
+h_2 = \mathrm{step}(x_1 + x_2 - 1.5), \qquad
+y = \mathrm{step}(h_1 - h_2 - 0.5)
+\]</div>
+<p>The hidden layer maps the four inputs to new points <span class="arithmatex">\((h_1, h_2)\)</span>: <span class="arithmatex">\((0, 0)\)</span> goes to <span class="arithmatex">\((0, 0)\)</span>, both <span class="arithmatex">\((0, 1)\)</span> and <span class="arithmatex">\((1, 0)\)</span> go to <span class="arithmatex">\((1, 0)\)</span>, and <span class="arithmatex">\((1, 1)\)</span> goes to <span class="arithmatex">\((1, 1)\)</span>. In this new representation the problem is linearly separable, so the output Perceptron can solve it with a single line.</p>
+<figure>
+  <img alt="Two-layer perceptron for XOR" class="full-width" src=".././images/xor_mlp.svg" />
+<br />
+<figcaption>A two-layer perceptron that computes XOR</figcaption>
+</figure>
+<p>This only works because the step activation is non-linear. If we removed it, the two layers would collapse into a single Linear Layer, and we would be back to a single straight line, as the next section shows.</p>
+<h3 id="stacking-linear-layers">Stacking Linear Layers<a class="headerlink" href="#stacking-linear-layers" title="Permanent link">&para;</a></h3>
+<p>Hence, from the previous Section it can be extracted that the</p>
+<p>Linear Layers can only model Linear behavior. But many of the problems that we have in the real world are non-linear. Hence, we need more complex models to capture this non-linear behavior. One might think that it would be enough to just stack many Linear Layers. The problem with this approach is that the combination of many Linear Layers is just another Linear Layer with different parameters, as illustrated in the following Equation and Figure:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+h &amp;= x\, W_1^{\top} + b_1 \\
+z &amp;= h\, W_2^{\top} + b_2
+   = (x\, W_1^{\top} + b_1)\, W_2^{\top} + b_2
+   = x\, \underbrace{(W_2 W_1)^{\top}}_{W^{\top}} + \underbrace{b_1 W_2^{\top} + b_2}_{b}
+   = x\, W^{\top} + b
+\end{aligned}
+\]</div>
+<p>where <span class="arithmatex">\(x \in \mathbb{R}^{1 \times d}\)</span>, <span class="arithmatex">\(W_1 \in \mathbb{R}^{k \times d}\)</span>, <span class="arithmatex">\(W_2 \in \mathbb{R}^{m \times k}\)</span> and therefore <span class="arithmatex">\(W = W_2 W_1 \in \mathbb{R}^{m \times d}\)</span>. The two stacked layers compute exactly the same function as a single Linear Layer with weights <span class="arithmatex">\(W\)</span> and bias <span class="arithmatex">\(b\)</span>, so the extra layer adds parameters but no expressive power.</p>
+<figure>
+  <img alt="Stacked Linear Layers" class="full-width" src=".././images/stacked_linear_layers.svg" />
+<br />
+<figcaption>Two stacked Linear Layers are equivalent to a single Linear Layer</figcaption>
+</figure>
+<p>One might also think that adding an activation function at the end of the stack solves the problem. It does not. The stacked Linear Layers still collapse into one, so the whole model is</p>
+<div class="arithmatex">\[
+y = \sigma\big((x\, W_1^{\top} + b_1)\, W_2^{\top} + b_2\big) = \sigma(x\, W^{\top} + b)
+\]</div>
+<p>which is exactly a single Perceptron. The final activations that we use (step, Sigmoid) are monotonic: a larger <span class="arithmatex">\(z\)</span> always gives a larger <span class="arithmatex">\(y\)</span>. Hence, any threshold <span class="arithmatex">\(c\)</span> on the output corresponds to a threshold <span class="arithmatex">\(t\)</span> on the logit (for the Sigmoid, <span class="arithmatex">\(t = \sigma^{-1}(c)\)</span>; for the step, <span class="arithmatex">\(t = 0\)</span>):</p>
+<div class="arithmatex">\[
+y \geq c \iff z \geq t \iff x\, W^{\top} + b \geq t
+\]</div>
+<p>and the right-hand side is a straight line in the input space (a hyperplane in more dimensions). The final activation changes the scale of the output, for example squashing it into <span class="arithmatex">\((0, 1)\)</span>, but it does not move or bend the decision boundary. Every level of <span class="arithmatex">\(y\)</span> is a line parallel to the others, so the model still cannot solve XOR, as the proof in the previous section holds for any choice of weights. The same happens with the Softmax: it preserves the order of the logits, so the predicted class is still the largest logit, and the boundary between two classes <span class="arithmatex">\(i\)</span> and <span class="arithmatex">\(j\)</span> is where <span class="arithmatex">\(z_i = z_j\)</span>, which is again a linear equation in <span class="arithmatex">\(x\)</span>.</p>
+<figure>
+  <img alt="A final activation keeps the boundary linear" class="full-width" src=".././images/final_activation.svg" />
+<br />
+<figcaption>A final activation turns the stack into a single Perceptron, whose decision boundary is still a straight line</figcaption>
+</figure>
+<p>In the Figure, the shading shows the output <span class="arithmatex">\(y = \sigma(z)\)</span> of a model with <span class="arithmatex">\(z = 4\,(x_1 + x_2 - 0.5)\)</span> and the Sigmoid as final activation. The dashed lines are the levels <span class="arithmatex">\(y = 0.1\)</span> and <span class="arithmatex">\(y = 0.9\)</span>, and the solid line is the boundary <span class="arithmatex">\(y = 0.5\)</span>. All of them are parallel straight lines, and the point <span class="arithmatex">\((1, 1)\)</span> lands on the wrong side. To bend the boundary, the non-linearity has to be placed between the Linear Layers, as in the XOR network of the previous section. This is the role of the Activation Functions.</p>
 <h2 id="activation-functions">Activation Functions<a class="headerlink" href="#activation-functions" title="Permanent link">&para;</a></h2>
-<p>Activations functions are non-linear functions that transform the output of the layers in a deep learning model. These non-linear behavior is precisely what allows model complex behavior. </p>
+<p>Activation functions are non-linear functions that transform the output of the layers in a deep learning model. This non-linear behavior is precisely what allows the model to capture complex behavior. </p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Note that without non-linear layers, stacking hidden layers would be useless, since it would be exactly the same as having one single linear layer. This is because several linear transformation are equal to a single transformation.</p>
+<p>Note that without non-linear layers, stacking hidden layers would be useless, since it would be exactly the same as having one single linear layer. This is because a composition of several linear transformations is equivalent to a single linear transformation.</p>
 </div>
+<h3 id="sigmoid">Sigmoid<a class="headerlink" href="#sigmoid" title="Permanent link">&para;</a></h3>
+<p>This activation function is typically used for binary classification as the last layer that is applied before the actual classification. The formula of the layer is the following:</p>
+<div class="arithmatex">\[
+\sigma(x) = \frac{1}{1 + e^{-x}}
+\]</div>
+<p>It basically transforms the inputs into a score in the interval (0, 1). It is represented in the following Figure:</p>
+<figure>
+  <img alt="Sigmoid" class="width-80" src=".././images/sigmoid.svg" />
+<br />
+<figcaption>Sigmoid layer</figcaption>
+</figure>
+<p>The output of the layer is read as a probability score, since it is basically mapping big positive inputs to 1 and big negative inputs to zero. Hence, it is interpreted as the probability score of belonging to the predicted class. </p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The outputs of the rest of the model, which are fed into the sigmoid, are called <code>logits</code>. This is because these are the values we would get by applying the inverse-logit function, which is the inverse of the sigmoid.</p>
+</div>
+<figure>
+  <img alt="From logits to probability-like scores" class="full-width" src=".././images/logits.svg" />
+<br />
+<figcaption>From logits to probability-like scores</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Sigmoid Output are not real Probabilities</p>
+<p>It is important to clarify here that the outputs of the Sigmoid are not real probabilities. They are often interpreted like probabilities because they are bounded between (0, 1) and they follow a similar pattern. But our model is not probabilistic and these are not real confidence estimates. In fact these predictions tend to saturate often with a very-low (near 0) or very-high (almost 1) score.</p>
+</div>
+<p>However, this layer is not used as an activation function of the hidden layers of the model. The main reason for this is that the sigmoid saturates when the magnitude of the logits is high. We can visualize this problem in the following Figure:</p>
+<figure>
+  <img alt="Sigmoid gradient" class="width-80" src=".././images/sigmoid_grad.svg" />
+<br />
+<figcaption>Gradient of the sigmoid and its saturation zones</figcaption>
+</figure>
+<p>As can be seen, the sigmoid saturates when the magnitude of its input is high. That means that the very positive and very negative zones have almost zero gradient. Having an almost zero gradient creates a problem called <code>Vanishing Gradients</code>. Although we will explain this problem in detail later, the basic concept is that we need a stable gradient to train our models. Hence, any layer that returns an almost zero gradient creates a problem while training the model. </p>
+<div class="admonition question">
+<p class="admonition-title">Why is this not a problem when the Sigmoid is the final layer?</p>
+<p>As it will be explained later in this Chapter, instead of computing the gradient of the last layer and applying the chain rule, we will compute the gradient directly from the loss function, and we will see how this gradient does not saturate with high magnitudes.</p>
+</div>
+<h3 id="softmax">Softmax<a class="headerlink" href="#softmax" title="Permanent link">&para;</a></h3>
+<p>The Softmax layer is the generalization of the Sigmoid to the multi-class classification problem. 
+Before digging deeper in the layer itself, let's review how are the outputs that we expect in a multi-class classification problem. </p>
+<p>In a multi-class classification problem the model processes a batch of <span class="arithmatex">\(B\)</span> examples at once, so the output of the last Linear Layer is a matrix of logits <span class="arithmatex">\(Z \in \mathbb{R}^{B \times C}\)</span>, with one row per example and one column per class. The Softmax is applied to each row independently (over the classes, <code>dim=1</code> in PyTorch), so the scores <span class="arithmatex">\(P = \mathrm{Softmax}(Z)\)</span> keep the same shape <span class="arithmatex">\((B, C)\)</span> and every row adds up to 1. The predicted class of each example is the index of its highest score, <span class="arithmatex">\(\hat{y}_b = \arg\max_k P_{bc}\)</span>, which gives one class index per example, a vector of shape <span class="arithmatex">\((B,)\)</span>:</p>
+<figure>
+  <img alt="Softmax Shapes" class="full-width" src=".././images/softmax_shapes.svg" />
+<br />
+<figcaption>Multi-Class Classification Outputs</figcaption>
+</figure>
+<p>The Equation of the layer would be the following:</p>
+<div class="arithmatex">\[
+\mathrm{Softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{C} e^{z_j}}
+\]</div>
+<p>where <span class="arithmatex">\(\mathbf{z} = (z_1, \dots, z_K)\)</span> are the logits of the <span class="arithmatex">\(C\)</span> classes. The exponential makes every score positive, and dividing by the sum makes all the scores add up to 1. As with the Sigmoid, they are probability-like scores, not calibrated probabilities. This process is shown in the following Figure:</p>
+<figure>
+  <img alt="Softmax" class="full-width" src=".././images/softmax.svg" />
+<br />
+<figcaption>Softmax layer</figcaption>
+</figure>
 <h3 id="relu">ReLU<a class="headerlink" href="#relu" title="Permanent link">&para;</a></h3>
-<p>This is the most widely used non-linear layer. The main benefit of the ReLU is that it does not saturate with the input in the positive part. The only negative part is that is not differentiable in the zero. However, this usually does not have a significant impact since </p>
+<p>This is the most widely used non-linear layer. The main benefit of the ReLU is that it does not saturate with the input in the positive part. The only drawback is that it is not differentiable at zero. However, this usually does not have a significant impact since points at zero are extremely rare and we can just define this point in the autodiff software choosing a specific value (the same one as one of the sides, 0 or 1). However, this might have an impact when creating what we call <a href="#dead-relus">Dead ReLUs</a>.</p>
 <p>The formula is the following:</p>
 <div class="arithmatex">\[
 ReLU(x) = max(x, 0)
 \]</div>
 <p>And you can also visualize this function in this image:</p>
 <figure>
-  <img alt="ReLU Layer" src="../../assets/images/relu.png" />
+  <img alt="ReLU Layer" class="full-width" src=".././images/relu.svg" />
 <br />
 <figcaption>ReLU layer</figcaption>
 </figure>
-<p>About the implementation, you can use the two different implementations that you have in PyTorch for layers without parameters:</p>
+<p>Regarding the implementation, PyTorch offers two different implementations for layers without parameters:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -826,7 +1118,7 @@ ReLU(x) = max(x, 0)
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># Use it as a function</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">outputs</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
 </span></code></pre></div>
-<p>There is no difference in these two implementations, they yield exactly the same result. Also take into account that you can reuse the same layer throughout the model. The main reason for this is that under the hood PyTorch saves in the computational graph the operations that it has executed. That is why there is no difference between using functional or a class instance of <code>torch.nn</code> or reusing the same instance. In the following example you can visualize this precise situation.</p>
+<p>There is no difference between these two implementations; they yield exactly the same result. Also take into account that you can reuse the same layer throughout the model. The main reason for this is that under the hood PyTorch saves in the computational graph the operations that it has executed. That is why there is no difference between using the functional API, a class instance of <code>torch.nn</code> or reusing the same instance. In the following example you can visualize this precise situation.</p>
 <details class="example">
 <summary>Example</summary>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
@@ -879,8 +1171,8 @@ ReLU(x) = max(x, 0)
 </span><span id="__span-1-48"><a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a>    <span class="k">return</span> <span class="kc">None</span>
 </span></code></pre></div>
 </details>
-<h3 id="dead-relus">Dead ReLUs<a class="headerlink" href="#dead-relus" title="Permanent link">&para;</a></h3>
-<p>However, this layer also has a main problem that can prevent your model from learning. At the end, our objective is to be able to train the weights of our model. But if in all the examples that we have in the training set, the output of a neuron is negative, then our gradients will always be zero, making the neuron useless. First, let's take into account that the execution for each neuron in a neural network is the following:</p>
+<h4 id="dead-relus">Dead ReLUs<a class="headerlink" href="#dead-relus" title="Permanent link">&para;</a></h4>
+<p>However, this layer also has a major problem that can prevent your model from learning. In the end, our objective is to be able to train the weights of our model. But if the output of a neuron is negative for all the examples in the training set, then our gradients will always be zero, making the neuron useless. First, let's take into account that the computation of each neuron in a neural network is the following:</p>
 <pre class="mermaid"><code>graph LR
     A(X1) --&gt;|W1| B(Weighted Sum);
     C(X2) --&gt;|W2| B;
@@ -889,13 +1181,18 @@ ReLU(x) = max(x, 0)
     B --&gt; F(ReLU)</code></pre>
 <p>Hence, what we need to train are these weights, and for that we need the gradient coming from the next building block, in this case, the ReLU. But we must consider that the gradient looks like the following image:</p>
 <figure>
-  <img alt="Dead ReLU" src="/assets/images/relu.png" />
+  <img alt="ReLU Grads" class="width-80" src=".././images/relu_grad.svg" />
 <br />
-<figcaption>ReLU layer</figcaption>
+<figcaption>ReLU layer Gradients</figcaption>
 </figure>
-<p>As one can check in the Figure, the gradient of the ReLU is zero if the input of the layer was negative. Therefore, if the output of a neuron (the previous summary of the weights), is always negative, the gradients will always be negative and those weights will never be modified, so we cannot train that neuron anymore.</p>
+<p>As can be seen in the Figure, the gradient of the ReLU is zero if the input of the layer is negative. Therefore, if the output of a neuron (the weighted sum before the ReLU) is always negative, the gradients will always be zero and those weights will never be modified, so we cannot train that neuron anymore. This can also be visualized in the following Figure:</p>
+<figure>
+  <img alt="Dead ReLU" class="full-width" src=".././images/dead_relu.svg" />
+<br />
+<figcaption>Dead ReLU</figcaption>
+</figure>
 <h3 id="leakyrelu">LeakyReLU<a class="headerlink" href="#leakyrelu" title="Permanent link">&para;</a></h3>
-<p>There are different ways to try to overcome the dead ReLUs problem. Most of the approaches consist of tweaking the ReLU so the gradient in the negative part is zero. One of the most popular ones is the LeakyReLU, which follow the following formula:</p>
+<p>There are different ways to try to overcome the dead ReLUs problem. Most of the approaches consist of tweaking the ReLU so the gradient in the negative part is not zero. One of the most popular ones is the LeakyReLU, which follows this formula:</p>
 <div class="arithmatex">\[
 \mathrm{LeakyReLU}(x) =
 \begin{cases}
@@ -903,13 +1200,13 @@ x, &amp; \text{if } x \ge 0 \\
 \text{negative_slope} \cdot x, &amp; \text{otherwise}
 \end{cases}
 \]</div>
-<p>As one can appreciate, the only difference is the negative slope that now we have in the negative part, which prevents the zero gradient that causes dead ReLUs. This can also be visualized in the following image:</p>
+<p>As can be seen, the only difference is the negative slope that now we have in the negative part, which prevents the zero gradient that causes dead ReLUs. This can also be visualized in the following image:</p>
 <figure>
-  <img alt="Dead ReLU" src="../../assets/images/leaky_relu.png" />
+  <img alt="LeakyReLU" class="full-width" src=".././images/leaky_relu.svg" />
 <br />
 <figcaption>LeakyReLU layer</figcaption>
 </figure>
-<p>And to implement this non-linearity, we have a similar implementation that the one of the ReLU, using <code>torch.nn</code> or <code>torch.nn.functional</code>:</p>
+<p>And to implement this non-linearity, we have an implementation similar to that of the ReLU, using <code>torch.nn</code> or <code>torch.nn.functional</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -921,15 +1218,43 @@ x, &amp; \text{if } x \ge 0 \\
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">outputs</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">leaky_relu</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="prelu">PReLU<a class="headerlink" href="#prelu" title="Permanent link">&para;</a></h3>
-<p>But, the LeakyReLU is not the only layer that can prevent the dead ReLU problem. We have also the possibility of adding a parameter to the ReLU that regulates the slope of the negative part. Hence, the formula of his layer would be the following:</p>
+<p>However, the LeakyReLU is not the only layer that can prevent the dead ReLU problem. We also have the possibility of adding a parameter to the ReLU that regulates the slope of the negative part. Hence, the formula of this layer would be the following:</p>
 <div class="arithmatex">\[
-\mathrm{LeakyReLU}(x) =
+\mathrm{PReLU}(x) =
 \begin{cases}
 x, &amp; \text{if } x \ge 0 \\
 a \cdot x, &amp; \text{otherwise}
 \end{cases}
 \]</div>
-<p>being <span class="arithmatex">\(a\)</span> the parameter of the class. This gives more flexibility to this layer, since it can adjust the slope depending on the gradient. However, the negative part is that now we have an extra parameter to train. </p>
+<p>where <span class="arithmatex">\(a\)</span> is a learnable parameter of the layer. This gives more flexibility to this layer, since it can adjust the slope depending on the gradient. However, the downside is that now we have an extra parameter to train. </p>
+<figure>
+  <img alt="PReLU" class="full-width" src=".././images/prelu.svg" />
+<br />
+<figcaption>PReLU layer</figcaption>
+</figure>
+<p>The implementation is the following:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># Use PReLU as a class</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">layer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">PReLU</span><span class="p">()</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">outputs</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="n">layer</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>PReLU is not available in the functional API (<code>torch.nn.functional</code>) since it has a parameter that must be trained.</p>
+</div>
+<h2 id="adding-hidden-layers">Adding Hidden Layers<a class="headerlink" href="#adding-hidden-layers" title="Permanent link">&para;</a></h2>
+<p>How </p>
+<p>Now that we have seen Non-Linear Layers (Activation Functions) we can see how to combine those with the Linear Layers we explored before, overcoming the limitations stated in <a href="#limitations-of-linear-layers">previous Sections</a>.</p>
+<p>Specifically, if each Linear Layer has an Activation Layer, </p>
+<p>We can overcome the limitations of linear models by incorporating one or more hidden layers. The easiest way to do this is to stack many fully connected layers on top of one another. Each layer feeds into the following one, until we generate outputs. We can think of the first layers as our representation and the final layer as our linear predictor. This architecture is commonly called a multilayer perceptron, often abbreviated as MLP, as it can be visualized in this Figure:</p>
+<figure>
+  <img alt="Hidden Layers" class="width-80" src=".././images/hidden_layers.svg" />
+<br />
+<figcaption>Hidden Layers</figcaption>
+</figure>
+<p>This MLP has four inputs, three outputs, and its hidden layer contains five hidden units. Since the input layer does not involve any calculations, producing outputs with this network requires implementing the computations for both the hidden and output layers; thus, the number of layers in this MLP is two. Note that both layers are fully connected. Every input influences every neuron in the hidden layer, and each of these in turn influences every neuron in the output layer.</p>
 
 
 
@@ -972,7 +1297,7 @@ a \cdot x, &amp; \text{otherwise}
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../../markdown/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Chapter 1">
+          <a href="../../chapter1/main/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Chapter 1">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -1053,12 +1378,12 @@ a \cdot x, &amp; \text{otherwise}
     
       
       
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"search":"../../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.ee611ef6.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.ee611ef6.min.js"></script>
       
-        <script src="../../javascripts/mathjax.js"></script>
+        <script src="../../../javascripts/mathjax.js"></script>
       
         <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       

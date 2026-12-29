@@ -1,0 +1,88 @@
+% !TeX TS-program = xelatex
+% Figure: the linear layer equation for a batch, Z = X W^T + b, written out with matrices.
+% Batch version of images/linear_layer_equation.svg: the n samples of the batch are
+% the rows of X, so x becomes X in R^{n x d} and z becomes Z in R^{n x m}.
+% W^T is the same for every sample, and b (1 x m) is added to every row (broadcasting).
+% Entry (i, j) of Z is z_j^(i) = x^(i) w_j + b_j; the terms of z_1^(1) are highlighted:
+% row x^(1) of X (light gold), column w_1 of W^T and b_1 (gold).
+% Build: make figures (in the root), or latexmk linear_layer_batch_equation.tex (in latex/).
+% Output: images/linear_layer_batch_equation.svg
+\documentclass[11pt, border=2pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+\usepackage{amssymb} % \mathbb
+\usetikzlibrary{matrix, decorations.pathreplacing}
+
+% vertical bar above and below a column vector of W^T
+\newcommand{\colbar}{\rule{0.6pt}{0.75cm}}
+
+\tikzset{
+    eq/vec/.style={matrix of math nodes, column sep=0pt, row sep=0pt,
+        left delimiter={[}, right delimiter={]},
+        nodes={minimum height=0.8cm, minimum width=1.05cm, inner sep=2pt,
+            anchor=center, text=ICAIBlack}},
+    eq/mat/.style={eq/vec, nodes={minimum height=1.0667cm, minimum width=1.05cm}},
+    eq/op/.style={font=\Large, text=ICAIBlack},
+    eq/brace/.style={decorate, decoration={brace, mirror, amplitude=6pt},
+        line width=1pt, ICAIGray},
+    eq/dim/.style={below=9pt, text=ICAIBlack, text height=2.2ex, text depth=0.5ex},
+    eq/title/.style={font=\small\bfseries, text=ICAIBlack,
+        text height=1.6ex, text depth=0.4ex},
+    eq/hl/.style={fill=ICAIGold, rounded corners=3pt},
+}
+
+\begin{document}
+\begin{tikzpicture}
+    % ---------------- Matrices ----------------
+    \matrix[eq/vec] (Z) at (0, 0) {
+        z_1^{(1)} & z_2^{(1)} & \cdots & z_m^{(1)} \\
+        z_1^{(2)} & z_2^{(2)} & \cdots & z_m^{(2)} \\
+        \vdots    & \vdots    & \ddots & \vdots    \\
+        z_1^{(n)} & z_2^{(n)} & \cdots & z_m^{(n)} \\
+    };
+    \node[eq/op, right=0.4cm of Z] (eq) {$=$};
+    \matrix[eq/vec, right=0.4cm of eq] (X) {
+        x_1^{(1)} & x_2^{(1)} & \cdots & x_d^{(1)} \\
+        x_1^{(2)} & x_2^{(2)} & \cdots & x_d^{(2)} \\
+        \vdots    & \vdots    & \ddots & \vdots    \\
+        x_1^{(n)} & x_2^{(n)} & \cdots & x_d^{(n)} \\
+    };
+    \matrix[eq/mat, right=0.7cm of X] (W) {
+        \colbar & \colbar &        & \colbar \\
+        w_1     & w_2     & \cdots & w_m     \\
+        \colbar & \colbar &        & \colbar \\
+    };
+    \node[eq/op, right=0.4cm of W] (plus) {$+$};
+    \matrix[eq/vec, right=0.4cm of plus] (B) {
+        b_1 & b_2 & \cdots & b_m \\
+    };
+
+    % ---------------- Highlight: the terms of z_1^(1) ----------------
+    \begin{scope}[on background layer]
+        \fill[eq/hl] (Z-1-1.north west) rectangle (Z-1-1.south east);
+        \fill[eq/hl] (W-1-1.north west) rectangle (W-3-1.south east);
+        \fill[eq/hl] (B-1-1.north west) rectangle (B-1-1.south east);
+        \fill[ICAIGoldLight, rounded corners=3pt]
+            (X-1-1.north west) rectangle (X-1-4.south east);
+    \end{scope}
+
+    % ---------------- Titles (aligned above the matrices) ----------------
+    \foreach \m/\t in {Z/output, X/{input batch}, W/weights, B/bias}
+        \node[eq/title, anchor=south] at ([yshift=0.25cm]\m.north |- Z.north) {\t};
+
+    % ---------------- Dimensions (aligned below the matrices) ----------------
+    \foreach \m/\d in {Z/{Z \in \mathbb{R}^{n \times m}},
+                       X/{X \in \mathbb{R}^{n \times d}},
+                       W/{W^{\top} \in \mathbb{R}^{d \times m}},
+                       B/{b \in \mathbb{R}^{1 \times m}}}
+        \draw[eq/brace] ([yshift=-4pt]\m.south west |- Z.south)
+            -- ([yshift=-4pt]\m.south east |- Z.south)
+            node[eq/dim, midway] {$\d$};
+
+    \node[icai/small, below=0.15cm of B.south] {added to\\every row};
+
+    % ---------------- Note ----------------
+    \node[icai/box, anchor=north] at ($(Z.west |- Z.south)!0.5!(B.east |- Z.south) + (0, -1.5)$)
+        {$Z = X\, W^{\top} + b$, \enspace $W \in \mathbb{R}^{m \times d}$\\[3pt]
+         first output of the first sample (gold): $z_1^{(1)} = x^{(1)} w_1 + b_1$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,63 @@
+% !TeX TS-program = xelatex
+% Figure: the ReLU gradient at x = 0 seen from its two branches.
+% At x = 0 both branches of max(0, x) give y = 0, but taking the zero from the
+% identity (y = x) gives slope 1, and taking it from the constant (y = 0) gives slope 0.
+% Build: make figures (in the root), or latexmk relu_gradient_at_zero.tex (in src/latex/).
+% Output: src/images/relu_gradient_at_zero.svg
+\documentclass[11pt, border=2pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    gz/axis/.style={-{Stealth[length=2mm]}, line width=0.8pt, ICAIGray},
+    gz/curve/.style={line width=2pt, ICAIGold, line cap=round},
+    gz/branch/.style={line width=1.6pt, ICAIDark, line cap=round},
+    gz/label/.style={font=\small, text=ICAIBlack},
+}
+
+\begin{document}
+\begin{tikzpicture}
+    \def\oA{0.3}  % y of the origin of the f(x) charts
+    \def\oB{-3.4} % y of the origin of the f'(x) charts
+
+    % slope / chart center x / panel title / result fill / result border
+    \foreach \s/\oX/\name/\rf/\rd in {
+            1/3.6/{(a) 0 from the identity $y = x$}/ICAIGoldLight/ICAIGold,
+            0/11.8/{(b) 0 from the constant $y = 0$}/ICAIGray4/ICAIGray2} {
+
+        % ---------------- Panel ----------------
+        \begin{scope}[on background layer]
+            \filldraw[icai/panel] (\oX-3.9, -5.6) rectangle (\oX+3.9, 3.1);
+            \node[icai/paneltitle] at (\oX-3.9, 3.1) {\name};
+        \end{scope}
+
+        % ---------------- f(x): ReLU with the branch used at x = 0 ----------------
+        \draw[gz/axis] (\oX-2.6, \oA) -- (\oX+2.6, \oA) node[icai/small, right] {$x$};
+        \draw[gz/axis] (\oX, \oA-1.1) -- (\oX, \oA+2.1);
+        \node[gz/label, anchor=east] at (\oX-0.1, \oA+1.95) {$f(x)$};
+        \draw[gz/curve] (\oX-2.3, \oA) -- (\oX, \oA) -- (\oX+1.8, \oA+1.8);
+        \draw[gz/branch] (\oX-0.9, \oA-0.9*\s) -- (\oX+0.9, \oA+0.9*\s);
+        \fill[ICAIDark] (\oX, \oA) circle (3pt);
+        \node[icai/small, anchor=south east] at (\oX-0.95, \oA-0.9*\s+0.05)
+            {slope \textbf{\s}};
+        \node[gz/label, anchor=north west] at (\oX+0.15, \oA-0.1) {$f(0) = 0$};
+
+        % ---------------- f'(x): derivative with the value used at x = 0 ----------------
+        \draw[gz/axis] (\oX-2.6, \oB) -- (\oX+2.6, \oB) node[icai/small, right] {$x$};
+        \draw[gz/axis] (\oX, \oB-0.3) -- (\oX, \oB+1.9);
+        \node[gz/label, anchor=east] at (\oX-0.1, \oB+1.75) {$f'(x)$};
+        \node[icai/small, anchor=east] at (\oX-0.12, \oB+1.2) {1};
+        \draw[gz/curve] (\oX-2.3, \oB) -- (\oX-0.1, \oB);
+        \draw[gz/curve] (\oX+0.1, \oB+1.2) -- (\oX+2.3, \oB+1.2);
+        % open circle: value not used; filled circle: value used at x = 0
+        \filldraw[fill=white, draw=ICAIGold, line width=1pt] (\oX, \oB+1.2-1.2*\s) circle (3pt);
+        \fill[ICAIDark] (\oX, \oB+1.2*\s) circle (3pt);
+        \node[gz/label, anchor=north west] at (\oX+0.2, \oB-0.1) {$f'(0) = \s$};
+
+        % ---------------- Gradient for the same upstream gradient ----------------
+        \node[icai/box, fill=\rf, draw=\rd, minimum width=7.0cm] at (\oX, -4.95)
+            {$\dfrac{\partial L}{\partial x} = \dfrac{\partial L}{\partial y} \cdot f'(0)
+              = 0.7 \cdot \s = \pgfmathparse{0.7*\s}\pgfmathprintnumber{\pgfmathresult}$};
+    }
+
+\end{tikzpicture}
+\end{document}

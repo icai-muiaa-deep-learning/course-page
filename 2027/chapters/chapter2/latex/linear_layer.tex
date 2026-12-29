@@ -1,0 +1,59 @@
+% !TeX TS-program = xelatex
+% Figure: a linear layer z = x W^T + b.
+% Row-vector convention, as in torch.nn.Linear: x in R^{1 x d}, z in R^{1 x m},
+% W in R^{m x d}, so a batch only adds rows: Z = X W^T + b.
+% Every input x_j is connected to every output z_i. The edges into z_1 are
+% highlighted: they are the weights w_1 (column 1 of W^T), so z_1 = x w_1 + b_1.
+% Notation matches images/linear_layer_equation.svg.
+% Build: make figures (in the root), or latexmk linear_layer.tex (in latex/).
+% Output: images/linear_layer.svg
+\documentclass[11pt, border=2pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+\usepackage{amssymb} % \mathbb
+
+\tikzset{
+    ll/input/.style={icai/neighbor, fill=ICAIGoldLight, minimum size=1.05cm},
+    ll/output/.style={icai/neighbor, fill=white, minimum size=1.05cm},
+    ll/focus/.style={icai/neighbor, fill=ICAIGold, minimum size=1.05cm},
+    ll/dots/.style={font=\Large, text=ICAIGray},
+    ll/edge/.style={-{Stealth[length=1.8mm]}, line width=0.7pt, ICAIGray3},
+    ll/row/.style={-{Stealth[length=2.2mm]}, line width=1.2pt, ICAIGold},
+    ll/title/.style={font=\small\bfseries, text=ICAIBlack, align=center},
+}
+
+\begin{document}
+\begin{tikzpicture}
+    \def\xIn{0}   % x of the input column
+    \def\xOut{6}  % x of the output column
+
+    % ---------------- Inputs: x1, x2, x3, ..., xd ----------------
+    \foreach \y/\name/\lab in {3.2/x1/{$x_1$}, 1.6/x2/{$x_2$}, 0/x3/{$x_3$}, -3.2/xd/{$x_d$}}
+        \node[ll/input] (\name) at (\xIn, \y) {\lab};
+    \node[ll/dots] at (\xIn, -1.55) {$\vdots$};
+
+    % ---------------- Outputs: z1, z2, ..., zm ----------------
+    \node[ll/focus]  (z1) at (\xOut,  2.4) {$z_1$};
+    \node[ll/output] (z2) at (\xOut,  0.8) {$z_2$};
+    \node[ll/dots]        at (\xOut, -0.75) {$\vdots$};
+    \node[ll/output] (zm) at (\xOut, -2.4) {$z_m$};
+
+    % ---------------- Weights: every input to every output ----------------
+    \foreach \i in {x1, x2, x3, xd}
+        \foreach \o in {z2, zm}
+            \draw[ll/edge] (\i) -- (\o);
+    % weights w_1 (column 1 of W^T): the edges into z_1, drawn last so it stays on top
+    \foreach \i in {x1, x2, x3, xd}
+        \draw[ll/row] (\i) -- (z1);
+    \path (x1) -- node[icai/score, pos=0.55, sloped, above=1pt]
+        {column $w_1$ of $W^{\top}$} (z1);
+
+    % ---------------- Labels ----------------
+    \node[ll/title] at (\xIn, 4.45)  {input\\$x \in \mathbb{R}^{1 \times d}$};
+    \node[ll/title] at (\xOut, 4.45) {output\\$z \in \mathbb{R}^{1 \times m}$};
+    \node[ll/title] at ({(\xIn+\xOut)/2}, 4.45) {weights\\$W \in \mathbb{R}^{m \times d}$};
+
+    % ---------------- Equation ----------------
+    \node[icai/box, minimum width=7.1cm] at ({(\xIn+\xOut)/2}, -4.7)
+        {$z = x\, W^{\top} + b$ \quad $z_1 = x\, w_1 + b_1$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,99 @@
+% !TeX TS-program = xelatex
+% Figure: forward and backward pass of a ReLU layer, with a numeric example.
+% Build: make figures (in the root), or latexmk relu_forward_backward.tex (in src/latex/).
+% Output: src/images/relu_forward_backward.svg
+\documentclass[11pt, border=2pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+
+\tikzset{
+    relu/cell/.style={rectangle, draw=ICAIGray2, line width=0.6pt, inner sep=0pt,
+        minimum width=0.9cm, minimum height=0.6cm, font=\scriptsize\bfseries, text=ICAIBlack},
+    relu/layer/.style={icai/highlight, minimum width=3.4cm, minimum height=1.5cm},
+    relu/back/.style={icai/flow, dashed},
+    relu/axis/.style={-{Stealth[length=2mm]}, line width=0.8pt, ICAIGray},
+    relu/curve/.style={line width=2pt, ICAIGold, line cap=round},
+}
+
+% Row vector of 4 cells: #1 node prefix, #2 center x, #3 y, #4 list of value/fill.
+% Cells are named #1-1 ... #1-4.
+\newcommand{\vecrow}[4]{%
+    \foreach \v/\f [count=\i] in {#4}
+        \node[relu/cell, fill=\f] (#1-\i) at ({#2 + (\i - 2.5)*0.9}, #3) {\v};%
+}
+% Gold: value passes through. Gray: value blocked (set to 0).
+\colorlet{pass}{ICAIGoldLight}
+\colorlet{block}{ICAIGray4}
+
+\begin{document}
+\begin{tikzpicture}
+    % column x positions and row y positions
+    \def\xIn{0} \def\xL{4.7} \def\xOut{9.4}
+    \def\yF{1.1} \def\yB{-2.1}
+
+    % ---------------- Panels ----------------
+    \begin{scope}[on background layer]
+        \filldraw[icai/panel] (-2.7, -4.4) rectangle (11.9, 2.9);
+        \node[icai/paneltitle] at (-2.7, 2.9) {(a) Forward and backward pass};
+        \filldraw[icai/panel] (12.7, -4.4) rectangle (18.9, 2.9);
+        \node[icai/paneltitle] at (12.7, 2.9) {(b) ReLU and its derivative};
+    \end{scope}
+
+    % ---------------- Row labels ----------------
+    \node[font=\small\bfseries, text=ICAIGray, rotate=90] at (-2.25, \yF) {forward};
+    \node[font=\small\bfseries, text=ICAIGray, rotate=90] at (-2.25, \yB) {backward};
+
+    % ---------------- Forward pass ----------------
+    \vecrow{x}{\xIn}{\yF}{-1.5/white, 0.8/white, -0.3/white, 2.0/white}
+    \node[relu/layer] (fwd) at (\xL, \yF) {\textbf{ReLU forward}\\[3pt]$y = \max(0, x)$};
+    \vecrow{y}{\xOut}{\yF}{0/block, 0.8/pass, 0/block, 2.0/pass}
+    \node[icai/small, above=3pt] at ($(x-2.north)!0.5!(x-3.north)$) {input $x$};
+    \node[icai/small, above=3pt] at ($(y-2.north)!0.5!(y-3.north)$) {output $y$};
+    \draw[icai/flow] (x-4.east) -- (fwd.west);
+    \draw[icai/flow] (fwd.east) -- (y-1.west);
+
+    % ---------------- Backward pass ----------------
+    \vecrow{gx}{\xIn}{\yB}{0/block, -0.2/pass, 0/block, 0.1/pass}
+    \node[relu/layer] (bwd) at (\xL, \yB)
+        {\textbf{ReLU backward}\\[3pt]
+         $\displaystyle\frac{\partial L}{\partial x} = \frac{\partial L}{\partial y} \odot m$};
+    \vecrow{gy}{\xOut}{\yB}{0.4/white, -0.2/white, 0.7/white, 0.1/white}
+    \node[icai/small, below=3pt] at ($(gx-2.south)!0.5!(gx-3.south)$)
+        {gradient $\partial L / \partial x$\\(to the previous layer)};
+    \node[icai/small, below=3pt] at ($(gy-2.south)!0.5!(gy-3.south)$)
+        {upstream gradient $\partial L / \partial y$\\(from the next layer)};
+    \draw[relu/back] (gy-1.west) -- (bwd.east);
+    \draw[relu/back] (bwd.west) -- (gx-4.east);
+
+    % ---------------- Cached mask ----------------
+    \draw[icai/aux] (fwd.south) -- node[icai/small, left] {cache} (bwd.north);
+    \pgfmathsetmacro{\yM}{(\yF + \yB)/2}
+    \vecrow{m}{\xL + 2.3}{\yM}{0/block, 1/pass, 0/block, 1/pass}
+    \node[icai/small, anchor=west] at ($(m-4.east) + (0.15, 0)$) {mask $m = \mathbf{1}[x > 0]$};
+
+    % ---------------- Legend ----------------
+    \node[icai/small, anchor=south west, align=left] at (-1.9, -4.3)
+        {Gold cells pass through ($x > 0$); gray cells are set to 0.\\
+         Forward: solid arrows. Backward: dashed arrows.};
+
+    % ---------------- Plot of f(x) ----------------
+    \def\oX{15.8}
+    \def\oA{-0.1}  % origin of the top plot
+    \def\oB{-2.9} % origin of the bottom plot
+    \draw[relu/axis] (\oX-2.5, \oA) -- (\oX+2.6, \oA) node[icai/small, right] {$x$};
+    \draw[relu/axis] (\oX, \oA-0.3) -- (\oX, \oA+1.7);
+    \draw[relu/curve] (\oX-2.3, \oA) -- (\oX, \oA) -- (\oX+1.6, \oA+1.6);
+    \node[font=\small] at (\oX, \oA+2.1) {$f(x) = \max(0, x)$};
+
+    % ---------------- Plot of f'(x) ----------------
+    \draw[relu/axis] (\oX-2.5, \oB) -- (\oX+2.6, \oB) node[icai/small, right] {$x$};
+    \draw[relu/axis] (\oX, \oB-0.3) -- (\oX, \oB+1.6);
+    \draw[relu/curve] (\oX-2.3, \oB) -- (\oX-0.08, \oB);
+    \draw[relu/curve] (\oX+0.08, \oB+1.2) -- (\oX+2.3, \oB+1.2);
+    \fill[ICAIGold] (\oX, \oB) circle (2.6pt);
+    \filldraw[fill=white, draw=ICAIGold, line width=1pt] (\oX, \oB+1.2) circle (2.6pt);
+    \draw[ICAIGray, line width=0.6pt] (\oX-0.1, \oB+1.2) -- (\oX+0.1, \oB+1.2);
+    \node[icai/small, left] at (\oX-0.1, \oB+1.2) {1};
+    \node[font=\small] at (\oX, \oB+2.0) {$f'(x) = \mathbf{1}[x > 0]$};
+    \node[icai/small, anchor=north] at (\oX, \oB-0.35) {at $x = 0$ we use $f'(0) = 0$};
+\end{tikzpicture}
+\end{document}

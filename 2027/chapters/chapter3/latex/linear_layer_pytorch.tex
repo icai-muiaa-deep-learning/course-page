@@ -1,0 +1,68 @@
+% !TeX TS-program = xelatex
+% Figure: how to use a linear layer in PyTorch.
+% Left column: the three lines of code (same example as the "Linear Layer (Code Example)"
+% slide). Right column, top to bottom: the objects they create, with their shapes. The layer stores
+% weight (out_features, in_features) = W and bias (out_features,) = b, and calling it
+% on a batch computes inputs @ weight.T + bias, i.e. Z = X W^T + b.
+% Build: make figures (in the root), or latexmk linear_layer_pytorch.tex (in latex/).
+% Output: images/linear_layer_pytorch.svg
+\documentclass[11pt, border=2pt]{standalone}
+\IfFileExists{icai-tikz.tex}{\input{icai-tikz}}{\input{latex/icai-tikz}}
+\usepackage{amssymb} % \mathbb
+
+\tikzset{
+    pt/code/.style={icai/dark, font=\small, minimum width=5.8cm, minimum height=0.9cm,
+        rounded corners=6pt},
+    pt/tensor/.style={icai/box, minimum width=4.6cm, minimum height=2.4cm},
+    pt/layer/.style={icai/highlight, minimum width=5.4cm, minimum height=2.4cm},
+    pt/step/.style={font=\small\bfseries, text=ICAIBlack, anchor=south,
+        text height=1.6ex, text depth=0.4ex},
+    pt/shape/.style={font=\small\bfseries},
+}
+
+\begin{document}
+\begin{tikzpicture}
+    % code on the left, the objects it creates on the right; data flows down
+    \def\xCode{0} \def\xObj{6.6}
+    \def\yA{0} \def\yB{-3.3} \def\yC{-6.6}
+
+    % ---------------- Code ----------------
+    \foreach \y/\step/\name/\code in {
+            \yA/{1. Create a batch}/c1/{inputs = torch.rand(64, 40)},
+            \yB/{2. Create the layer}/c2/{layer = nn.Linear(40, 10)},
+            \yC/{3. Call the layer}/c3/{outputs = layer(inputs)}} {
+        \node[pt/code] (\name) at (\xCode, \y) {\code};
+        \node[pt/step] at ([yshift=0.1cm]\name.north) {\step};
+    }
+
+    % ---------------- Objects ----------------
+    \node[pt/tensor] (in) at (\xObj, \yA) {\textbf{inputs}\\[4pt]
+        shape \textbf{(64, 40)}\\[2pt] $X \in \mathbb{R}^{n \times d}$};
+    \node[pt/layer] (ly) at (\xObj, \yB) {\textbf{layer}\\[4pt]
+        weight \textbf{(10, 40)}\enspace $W \in \mathbb{R}^{m \times d}$\\[2pt]
+        bias \textbf{(10,)}\enspace $b \in \mathbb{R}^{m}$};
+    \node[pt/tensor] (out) at (\xObj, \yC) {\textbf{outputs}\\[4pt]
+        shape \textbf{(64, 10)}\\[2pt] $Z \in \mathbb{R}^{n \times m}$};
+
+    \draw[icai/aux] (c1) -- (in);
+    \draw[icai/aux] (c2) -- (ly);
+    \draw[icai/aux] (c3) -- (out);
+    \draw[icai/flow] (in) -- (ly);
+    \draw[icai/flow] (ly) -- (out);
+
+    % ---------------- What the call computes ----------------
+    \node[icai/box, minimum width=12.2cm, anchor=north] (eq)
+        at ({(\xCode+\xObj)/2}, \yC-1.75)
+        {layer(inputs) computes\\[3pt]
+         \textbf{inputs @ layer.weight.T + layer.bias}\\[3pt]
+         $Z = X\, W^{\top} + b$};
+
+    % ---------------- Legend for the sizes ----------------
+    \node[icai/small, below=0.2cm of eq] {
+        $n = 64$ batch size \quad
+        $d = 40$ in\_features \quad
+        $m = 10$ out\_features\\[2pt]
+        weight and bias are created at random and learned in training\\
+        bias is added to every row};
+\end{tikzpicture}
+\end{document}
